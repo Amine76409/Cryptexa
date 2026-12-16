@@ -73,11 +73,17 @@ function afficherMarche() {
 
     const celluleVar = document.createElement("td");
     celluleVar.textContent = info ? info.variation.toFixed(2) + " %" : "-";
+    if (info) {
+      celluleVar.className = info.variation >= 0 ? "hausse" : "baisse";
+    }
     ligne.appendChild(celluleVar);
 
     const celluleSuivre = document.createElement("td");
     const bouton = document.createElement("button");
     bouton.textContent = suivies.includes(m.code) ? "★" : "☆";
+    if (suivies.includes(m.code)) {
+      bouton.className = "suivie";
+    }
     bouton.onclick = function () {
       basculerSuivi(m.code);
     };
@@ -140,15 +146,27 @@ function changerDevise(nouvelle) {
   devise = nouvelle;
   localStorage.setItem("devise", devise);
   $("vers").value = devise;
+  marquerActifs();
   toutAfficher();
   changerGraphique(monnaieGraphique);
+}
+
+function marquerActifs() {
+  document.querySelectorAll("#choix-devise button").forEach(function (b) {
+    b.classList.toggle("actif", b.dataset.devise === devise);
+  });
+  document.querySelectorAll("#periodes button").forEach(function (b) {
+    b.classList.toggle("actif", b.dataset.periode === periodeGraphique);
+  });
 }
 
 function afficherEtat(ouvert) {
   if (ouvert) {
     $("etat-connexion").textContent = "En direct";
+    $("etat-connexion").className = "en-direct";
   } else {
     $("etat-connexion").textContent = "Flux coupé, reconnexion...";
+    $("etat-connexion").className = "coupe";
   }
   convertir();
 }
@@ -162,6 +180,7 @@ function toutAfficher() {
 
 async function demarrer() {
   remplirListes();
+  marquerActifs();
 
   $("montant").oninput = convertir;
   $("depuis").onchange = convertir;
@@ -183,6 +202,7 @@ async function demarrer() {
   document.querySelectorAll("#periodes button").forEach(function (b) {
     b.onclick = function () {
       periodeGraphique = b.dataset.periode;
+      marquerActifs();
       changerGraphique(monnaieGraphique);
     };
   });
@@ -191,6 +211,7 @@ async function demarrer() {
     await chargerPrix();
   } catch (erreur) {
     $("etat-connexion").textContent = "Impossible de joindre Binance";
+    $("etat-connexion").className = "coupe";
     return;
   }
   toutAfficher();
