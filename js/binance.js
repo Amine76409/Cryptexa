@@ -37,3 +37,35 @@ function paireExiste(symbole) {
   return symbolesExistants.includes(symbole);
 }
 
+function ouvrirFlux(symboles) {
+  const morceaux = symboles.map(function (s) {
+    return s.toLowerCase() + "@miniTicker";
+  });
+
+  flux = new WebSocket(FLUX_BINANCE + morceaux.join("/"));
+
+  flux.onopen = function () {
+    fluxOuvert = true;
+    quandEtatChange(true);
+  };
+
+  flux.onmessage = function (evenement) {
+    const message = JSON.parse(evenement.data);
+    const t = message.data;
+    enregistrerPrix(t.s, t.c, t.o, t.E);
+    quandPrixChange(t.s);
+  };
+
+  flux.onclose = function () {
+    fluxOuvert = false;
+    quandEtatChange(false);
+    setTimeout(function () {
+      ouvrirFlux(symboles);
+    }, 5000);
+  };
+
+  flux.onerror = function () {
+    flux.close();
+  };
+}
+
