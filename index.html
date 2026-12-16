@@ -34,6 +34,26 @@
       <a href="#convertir">Ouvrir le convertisseur</a>
     </section>
 
+    <section id="convertir">
+      <h2>Convertir</h2>
+      <form id="form-conversion">
+        <label for="montant">Montant</label>
+        <input type="number" id="montant" value="1" min="0" step="any">
+
+        <label for="depuis">De</label>
+        <select id="depuis"></select>
+
+        <button type="button" id="inverser">⇄</button>
+
+        <label for="vers">Vers</label>
+        <select id="vers"></select>
+      </form>
+
+      <p id="resultat">-</p>
+      <p id="chemin">-</p>
+      <p id="heure-taux">-</p>
+    </section>
+
   </main>
 
   <footer>
