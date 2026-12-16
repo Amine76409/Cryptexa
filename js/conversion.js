@@ -38,5 +38,43 @@ function trouverTaux(depuis, vers) {
     };
   }
 
+  const versUsdt = prixEnUsdt(a);
+  const depuisUsdt = prixEnUsdt(b);
+  if (versUsdt && depuisUsdt) {
+    let heure = versUsdt.heure;
+    if (depuisUsdt.heure < heure) {
+      heure = depuisUsdt.heure;
+    }
+    return {
+      taux: versUsdt.prix / depuisUsdt.prix,
+      chemin: "Taux croisé " + a + " → USDT → " + b,
+      heure: heure
+    };
+  }
+
   return null;
 }
+
+function prixEnUsdt(code) {
+  if (code === "USDT") {
+    return { prix: 1, heure: new Date() };
+  }
+  const direct = lirePrix(code + "USDT");
+  if (direct) {
+    return direct;
+  }
+  const inverse = lirePrix("USDT" + code);
+  if (inverse) {
+    return { prix: 1 / inverse.prix, heure: inverse.heure };
+  }
+  return null;
+}
+
+function symbolePour(code, devise) {
+  const direct = code + codeBinance(devise);
+  if (paireExiste(direct)) {
+    return direct;
+  }
+  return code + "USDT";
+}
+
