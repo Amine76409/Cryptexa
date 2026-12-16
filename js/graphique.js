@@ -30,23 +30,61 @@ function dessinerGraphique(canvas, points) {
   }
 
   const monte = points[points.length - 1].prix >= points[0].prix;
-  ctx.strokeStyle = monte ? "green" : "red";
-  ctx.lineWidth = 2;
+  const couleurA = monte ? "#22d3ee" : "#ff4d6d";
+  const couleurB = monte ? "#a855f7" : "#ff8a5c";
+
+  const xs = [];
+  const ys = [];
+  for (let i = 0; i < points.length; i++) {
+    xs.push(marge + (i / (points.length - 1)) * (largeur - 2 * marge));
+    ys.push(hauteur - marge - ((points[i].prix - mini) / (maxi - mini)) * (hauteur - 2 * marge));
+  }
+
+  const remplissage = ctx.createLinearGradient(0, marge, 0, hauteur);
+  remplissage.addColorStop(0, monte ? "rgba(61, 123, 255, 0.35)" : "rgba(255, 77, 109, 0.35)");
+  remplissage.addColorStop(1, "rgba(0, 0, 0, 0)");
 
   ctx.beginPath();
-  for (let i = 0; i < points.length; i++) {
-    const x = marge + (i / (points.length - 1)) * (largeur - 2 * marge);
-    const y = hauteur - marge - ((points[i].prix - mini) / (maxi - mini)) * (hauteur - 2 * marge);
+  ctx.moveTo(xs[0], hauteur);
+  for (let i = 0; i < xs.length; i++) {
+    ctx.lineTo(xs[i], ys[i]);
+  }
+  ctx.lineTo(xs[xs.length - 1], hauteur);
+  ctx.closePath();
+  ctx.fillStyle = remplissage;
+  ctx.fill();
+
+  const trait = ctx.createLinearGradient(0, 0, largeur, 0);
+  trait.addColorStop(0, couleurA);
+  trait.addColorStop(1, couleurB);
+
+  ctx.beginPath();
+  for (let i = 0; i < xs.length; i++) {
     if (i === 0) {
-      ctx.moveTo(x, y);
+      ctx.moveTo(xs[i], ys[i]);
     } else {
-      ctx.lineTo(x, y);
+      ctx.lineTo(xs[i], ys[i]);
     }
   }
+  ctx.strokeStyle = trait;
+  ctx.lineWidth = 2.5;
+  ctx.lineJoin = "round";
+  ctx.shadowColor = couleurA;
+  ctx.shadowBlur = 14;
   ctx.stroke();
 
-  ctx.fillStyle = "gray";
-  ctx.font = "12px sans-serif";
-  ctx.fillText(formaterNombre(maxi), 2, 12);
-  ctx.fillText(formaterNombre(mini), 2, hauteur - 4);
+  const dernierX = xs[xs.length - 1];
+  const dernierY = ys[ys.length - 1];
+  ctx.beginPath();
+  ctx.arc(dernierX, dernierY, 4.5, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.shadowColor = couleurB;
+  ctx.shadowBlur = 18;
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  ctx.fillStyle = "#5d6788";
+  ctx.font = "11px 'JetBrains Mono', monospace";
+  ctx.fillText(formaterNombre(maxi), 4, 14);
+  ctx.fillText(formaterNombre(mini), 4, hauteur - 6);
 }
