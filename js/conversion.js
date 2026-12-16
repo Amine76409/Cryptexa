@@ -78,3 +78,20 @@ function symbolePour(code, devise) {
   return code + "USDT";
 }
 
+function formaterNombre(n) {
+  let decimales = 2;
+  if (n < 1) {
+    decimales = 6;
+  }
+  if (n < 0.001) {
+    decimales = 10;
+  }
+  return n.toLocaleString("fr-FR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: decimales
+  });
+}
+
+function formaterHeure(date) {
+  return date.toLocaleTimeString("fr-FR");
+}
