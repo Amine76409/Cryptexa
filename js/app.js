@@ -113,3 +113,111 @@ function afficherSuivi() {
   }
 }
 
+async function changerGraphique(code) {
+  monnaieGraphique = code;
+  $("titre-graphique").textContent = nomMonnaie(code) + " " + code + " / " + devise;
+  $("info-graphique").textContent = "Chargement...";
+
+  const symbole = symbolePour(code, devise);
+  const periode = PERIODES[periodeGraphique];
+
+  try {
+    const points = await chargerHistorique(symbole, periode.intervalle, periode.limite);
+    dessinerGraphique($("canvas-graphique"), points);
+    $("info-graphique").textContent = "Source : " + symbole;
+  } catch (erreur) {
+    $("info-graphique").textContent = "Historique indisponible pour l'instant. Il sera rechargé au retour du réseau.";
+  }
+  afficherPrixGraphique();
+}
+
+function afficherPrixGraphique() {
+  const taux = trouverTaux(monnaieGraphique, devise);
+  $("prix-graphique").textContent = taux ? formaterNombre(taux.taux) + " " + devise : "-";
+}
+
+function changerDevise(nouvelle) {
+  devise = nouvelle;
+  localStorage.setItem("devise", devise);
+  $("vers").value = devise;
+  toutAfficher();
+  changerGraphique(monnaieGraphique);
+}
+
+function afficherEtat(ouvert) {
+  if (ouvert) {
+    $("etat-connexion").textContent = "En direct";
+  } else {
+    $("etat-connexion").textContent = "Flux coupé, reconnexion...";
+  }
+  convertir();
+}
+
+function toutAfficher() {
+  convertir();
+  afficherMarche();
+  afficherSuivi();
+  afficherPrixGraphique();
+}
+
+async function demarrer() {
+  remplirListes();
+
+  $("montant").oninput = convertir;
+  $("depuis").onchange = convertir;
+  $("vers").onchange = convertir;
+  $("recherche").oninput = afficherMarche;
+  $("inverser").onclick = function () {
+    const temp = $("depuis").value;
+    $("depuis").value = $("vers").value;
+    $("vers").value = temp;
+    convertir();
+  };
+
+  document.querySelectorAll("#choix-devise button").forEach(function (b) {
+    b.onclick = function () {
+      changerDevise(b.dataset.devise);
+    };
+  });
+
+  document.querySelectorAll("#periodes button").forEach(function (b) {
+    b.onclick = function () {
+      periodeGraphique = b.dataset.periode;
+      changerGraphique(monnaieGraphique);
+    };
+  });
+
+  try {
+    await chargerPrix();
+  } catch (erreur) {
+    $("etat-connexion").textContent = "Impossible de joindre Binance";
+    return;
+  }
+  toutAfficher();
+  changerGraphique(monnaieGraphique);
+
+  const aEcouter = ["EURUSDT"];
+  for (let i = 0; i < MONNAIES.length; i++) {
+    const code = MONNAIES[i].code;
+    aEcouter.push(code + "USDT");
+    if (paireExiste(code + "EUR")) {
+      aEcouter.push(code + "EUR");
+    }
+  }
+
+  let aRafraichir = false;
+  quandPrixChange = function () {
+    aRafraichir = true;
+  };
+  quandEtatChange = afficherEtat;
+  setInterval(function () {
+    if (aRafraichir) {
+      aRafraichir = false;
+      toutAfficher();
+    }
+  }, 1000);
+
+  ouvrirFlux(aEcouter);
+}
+
+demarrer();
