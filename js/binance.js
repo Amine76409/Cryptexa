@@ -69,3 +69,13 @@ function ouvrirFlux(symboles) {
   };
 }
 
+async function chargerHistorique(symbole, intervalle, limite) {
+  const url = API_BINANCE + "/klines?symbol=" + symbole +
+    "&interval=" + intervalle + "&limit=" + limite;
+  const reponse = await fetch(url);
+  const donnees = await reponse.json();
+
+  return donnees.map(function (b) {
+    return { heure: b[0], prix: parseFloat(b[4]) };
+  });
+}
