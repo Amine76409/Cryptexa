@@ -1072,6 +1072,16 @@ em.baisse, strong.baisse, p.baisse, span.baisse { color: var(--rouge); }
   border-radius: 10px;
 }
 
+#graphique:fullscreen {
+  padding: 40px;
+  overflow-y: auto;
+  background: var(--fond);
+  border-radius: 0;
+  transform: none;
+}
+
+#graphique:fullscreen #canvas-graphique { height: 62vh; }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
