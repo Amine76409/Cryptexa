@@ -237,6 +237,33 @@ function afficherMarche() {
   $("marche-vide").hidden = nombre > 0;
 }
 
+// Le résumé au-dessus du tableau.
+function afficherResume() {
+  let hausses = 0;
+  let total = 0;
+  let meilleure = null;
+  let pire = null;
+
+  for (let i = 0; i < MONNAIES.length; i++) {
+    const code = MONNAIES[i].code;
+    const info = prix[symbolePour(code, devise)];
+    if (!info) {
+      continue;
+    }
+    total++;
+    if (info.variation > 0) hausses++;
+    if (!meilleure || info.variation > meilleure.v) meilleure = { code: code, v: info.variation };
+    if (!pire || info.variation < pire.v) pire = { code: code, v: info.variation };
+  }
+
+  if (total === 0) {
+    return;
+  }
+  ecrire($("nombre-hausses"), hausses + " sur " + total);
+  ecrire($("meilleure"), meilleure.code + " " + formaterVariation(meilleure.v));
+  ecrire($("pire"), pire.code + " " + formaterVariation(pire.v));
+}
+
 function basculerSuivi(code) {
   if (suivies.includes(code)) {
     suivies = suivies.filter(function (c) { return c !== code; });
@@ -418,6 +445,7 @@ async function copier(bouton, texte) {
 
 function toutAfficher() {
   convertir();
+  afficherResume();
   afficherMarche();
   afficherSuivi();
   afficherPrixGraphique();
