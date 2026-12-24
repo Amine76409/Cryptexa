@@ -147,12 +147,16 @@ function ecrire(element, texte) {
 
 function afficherMarche() {
   const recherche = $("recherche").value.trim().toLowerCase();
+  let nombre = 0;
 
   for (let i = 0; i < MONNAIES.length; i++) {
     const m = MONNAIES[i];
     const cases = lignesMarche[m.code];
     const trouvee = m.nom.toLowerCase().includes(recherche) || m.code.toLowerCase().includes(recherche);
     cases.ligne.hidden = !trouvee;
+    if (trouvee) {
+      nombre++;
+    }
 
     const taux = trouverTaux(m.code, devise);
     const info = prix[symbolePour(m.code, devise)];
@@ -167,6 +171,7 @@ function afficherMarche() {
     ecrire(cases.bouton, suivie ? "★" : "☆");
     cases.bouton.className = suivie ? "suivie" : "";
   }
+  $("marche-vide").hidden = nombre > 0;
 }
 
 function basculerSuivi(code) {
