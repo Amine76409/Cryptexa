@@ -26,6 +26,7 @@
       <button data-devise="EUR">EUR</button>
       <button data-devise="USD">USD</button>
     </div>
+    <button type="button" id="ouvrir-palette" class="petit-bouton" aria-label="Recherche rapide" title="Recherche rapide (Ctrl + K)">Ctrl K</button>
     <button type="button" id="theme" class="petit-bouton">Clair</button>
     <p id="etat-connexion" role="status">Connexion...</p>
   </header>
@@ -243,6 +244,11 @@
 
   </main>
 
+  <dialog id="palette" aria-label="Recherche rapide">
+    <input type="text" id="saisie-palette" placeholder="Essaie : 2 eth en eur, solana, thème..." autocomplete="off" aria-label="Que veux-tu faire ?">
+    <ul id="choix-palette"></ul>
+  </dialog>
+
   <div id="messages" role="status"></div>
 
   <footer>
@@ -258,6 +264,7 @@
   <script src="js/conversion.js"></script>
   <script src="js/indicateurs.js"></script>
   <script src="js/simulations.js"></script>
+  <script src="js/phrases.js"></script>
   <script src="js/graphique.js"></script>
   <script src="js/bandeau.js"></script>
   <script src="js/onglet.js"></script>
@@ -278,6 +285,7 @@
   <script src="js/transactions.js"></script>
   <script src="js/jeu.js"></script>
   <script src="js/confettis.js"></script>
+  <script src="js/palette.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

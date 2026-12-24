@@ -1357,6 +1357,35 @@ h3 {
   to { transform: translateY(108vh) rotate(720deg); }
 }
 
+#palette {
+  width: min(560px, calc(100vw - 32px));
+  margin: 12vh auto auto;
+  padding: 14px;
+  color: var(--texte);
+  background: var(--fond-2);
+  border: 1px solid var(--bord-fort);
+  border-radius: 18px;
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.8);
+}
+
+#palette::backdrop { background: rgba(4, 6, 13, 0.6); }
+#choix-palette { list-style: none; margin-top: 10px; }
+
+#choix-palette button {
+  width: 100%;
+  padding: 11px 14px;
+  font: 500 0.95rem var(--police);
+  color: var(--texte);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#choix-palette button:hover,
+#choix-palette .choisi { background: var(--verre-fort); }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
