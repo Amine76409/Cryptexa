@@ -1007,6 +1007,38 @@ main > .large {
   grid-column: 1 / -1;
 }
 
+#bandeau {
+  margin-top: 18px;
+  overflow: hidden;
+  border-block: 1px solid var(--bord);
+  background: var(--verre);
+}
+
+#bandeau-piste {
+  display: flex;
+  width: max-content;
+  animation: defiler 90s linear infinite;
+}
+
+#bandeau:hover #bandeau-piste { animation-play-state: paused; }
+
+#bandeau span {
+  padding: 9px 22px;
+  font: 500 0.8rem var(--mono);
+  white-space: nowrap;
+}
+
+#bandeau i { font-style: normal; color: var(--texte-doux); }
+#bandeau em { font-style: normal; }
+
+/* Les couleurs de hausse et de baisse, partout sur le site */
+em.hausse, strong.hausse, p.hausse, span.hausse { color: var(--vert); }
+em.baisse, strong.baisse, p.baisse, span.baisse { color: var(--rouge); }
+
+@keyframes defiler {
+  to { transform: translateX(-50%); }
+}
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
