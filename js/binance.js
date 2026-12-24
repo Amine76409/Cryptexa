@@ -112,3 +112,12 @@ async function chargerHistorique(symbole, intervalle, limite) {
   historiques[cle] = { heure: Date.now(), points: points };
   return points;
 }
+
+// L'historique à partir d'une date (Binance donne 1000 points au maximum).
+async function chargerDepuis(symbole, intervalle, date, limite) {
+  const donnees = await lireAPI("/klines?symbol=" + symbole + "&interval=" + intervalle +
+    "&startTime=" + date + "&limit=" + limite);
+  return donnees.map(function (b) {
+    return { heure: b[0], ouverture: parseFloat(b[1]), prix: parseFloat(b[4]) };
+  });
+}

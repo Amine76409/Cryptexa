@@ -182,6 +182,18 @@
       </div>
     </section>
 
+    <section id="machine" class="large">
+      <h2>Machine à remonter le temps</h2>
+      <p class="aide">Et si tu avais acheté plus tôt ? Le passé ne dit pas ce que fera le prix demain.</p>
+      <form id="form-machine" class="formulaire">
+        <label>Montant <input type="number" id="machine-montant" min="1" step="any" value="100" required></label>
+        <label>Monnaie <select id="machine-code"></select></label>
+        <label>Date <input type="date" id="machine-date" min="2017-08-17" required></label>
+        <button type="submit" class="petit-bouton">Remonter le temps</button>
+      </form>
+      <p id="resultat-machine" role="status"></p>
+    </section>
+
     <section id="atouts" class="large">
       <h2>Atouts</h2>
       <ul>
@@ -209,6 +221,7 @@
   <script src="js/binance.js"></script>
   <script src="js/conversion.js"></script>
   <script src="js/indicateurs.js"></script>
+  <script src="js/simulations.js"></script>
   <script src="js/graphique.js"></script>
   <script src="js/bandeau.js"></script>
   <script src="js/onglet.js"></script>
@@ -224,6 +237,7 @@
   <script src="js/portefeuille.js"></script>
   <script src="js/repartition.js"></script>
   <script src="js/sauvegarde.js"></script>
+  <script src="js/machine.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
