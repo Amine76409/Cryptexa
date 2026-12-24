@@ -51,6 +51,21 @@ function reprendreConversion(c) {
   }
 }
 
+// Lit une conversion dans l'adresse : ?montant=2&depuis=ETH&vers=EUR
+function conversionDuLien() {
+  const params = new URLSearchParams(location.search);
+  return {
+    montant: params.get("montant"), depuis: params.get("depuis"), vers: params.get("vers")
+  };
+}
+
+function lienDeConversion() {
+  const params = new URLSearchParams({
+    montant: $("montant").value || "0", depuis: $("depuis").value, vers: $("vers").value
+  });
+  return location.origin.replace("null", "file://") + location.pathname + "?" + params + "#convertir";
+}
+
 // Quand le visiteur change quelque chose : on calcule et on garde.
 function conversionChangee() {
   convertir();
@@ -395,6 +410,7 @@ async function demarrer() {
   marquerActifs();
 
   reprendreConversion(lireReglage("conversion", null));
+  reprendreConversion(conversionDuLien());
 
   $("montant").oninput = conversionChangee;
   $("depuis").onchange = conversionChangee;
@@ -409,6 +425,9 @@ async function demarrer() {
 
   $("copier").onclick = function () {
     copier($("copier"), $("resultat").textContent);
+  };
+  $("partager").onclick = function () {
+    copier($("partager"), lienDeConversion());
   };
 
   document.querySelectorAll("#montants-rapides button").forEach(function (b) {
