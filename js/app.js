@@ -12,6 +12,10 @@ let suivies = lireSuivies();
 // Les cases du tableau, rangées par code de monnaie.
 const lignesMarche = {};
 
+// Le tri du marché : "" = ordre de départ
+let tri = "";
+let triCroissant = true;
+
 function $(id) {
   return document.getElementById(id);
 }
@@ -84,6 +88,54 @@ function construireMarche() {
       ligne: ligne, prix: cellulePrix, variation: celluleVar, bouton: bouton
     };
   }
+}
+
+// La valeur qui sert à trier une monnaie.
+function valeurDeTri(m) {
+  if (tri === "nom") {
+    return m.nom.toLowerCase();
+  }
+  if (tri === "prix") {
+    const taux = trouverTaux(m.code, devise);
+    return taux ? taux.taux : 0;
+  }
+  const info = prix[symbolePour(m.code, devise)];
+  return info ? info.variation : 0;
+}
+
+function trierMarche() {
+  if (tri === "") {
+    return;
+  }
+  const triees = MONNAIES.slice().sort(function (a, b) {
+    const va = valeurDeTri(a);
+    const vb = valeurDeTri(b);
+    if (va === vb) return 0;
+    const ordre = va < vb ? -1 : 1;
+    return triCroissant ? ordre : -ordre;
+  });
+  for (let i = 0; i < triees.length; i++) {
+    $("tableau-marche").appendChild(lignesMarche[triees[i].code].ligne);
+  }
+}
+
+// Un deuxième clic sur la même colonne inverse le sens.
+function changerTri(colonne) {
+  if (tri === colonne) {
+    triCroissant = !triCroissant;
+  } else {
+    tri = colonne;
+    triCroissant = colonne === "nom";
+  }
+  document.querySelectorAll("thead th").forEach(function (th) {
+    const bouton = th.querySelector("button");
+    if (bouton && bouton.dataset.tri === tri) {
+      th.setAttribute("aria-sort", triCroissant ? "ascending" : "descending");
+    } else {
+      th.removeAttribute("aria-sort");
+    }
+  });
+  trierMarche();
 }
 
 // Change un texte seulement s'il est différent.
@@ -292,6 +344,12 @@ async function demarrer() {
       periodeGraphique = b.dataset.periode;
       marquerActifs();
       changerGraphique(monnaieGraphique);
+    };
+  });
+
+  document.querySelectorAll("thead button").forEach(function (b) {
+    b.onclick = function () {
+      changerTri(b.dataset.tri);
     };
   });
 
