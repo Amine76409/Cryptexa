@@ -242,3 +242,40 @@ function dateCourte(points, i) {
   }
   return date.toLocaleDateString("fr-FR", { month: "short", year: "numeric" });
 }
+
+// Le RSI dans son propre canvas, avec les limites 30 et 70.
+function dessinerRSI(canvas, points) {
+  const taille = ajusterCanvas(canvas);
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, taille.largeur, taille.hauteur);
+  const rsi = calculerRSI(points.map(function (p) { return p.prix; }), 14);
+  function y(v) {
+    return taille.hauteur - (v / 100) * taille.hauteur;
+  }
+
+  ctx.fillStyle = "rgba(168, 85, 247, 0.12)";
+  ctx.fillRect(MARGE, y(70), taille.largeur - 2 * MARGE, y(30) - y(70));
+
+  const xs = [];
+  const ys = [];
+  for (let i = 0; i < rsi.length; i++) {
+    if (rsi[i] !== null) {
+      xs.push(MARGE + (i / (rsi.length - 1)) * (taille.largeur - 2 * MARGE));
+      ys.push(y(rsi[i]));
+    }
+  }
+  tracer(ctx, xs, ys);
+  ctx.strokeStyle = "#a855f7";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  const dernier = rsi[rsi.length - 1];
+  ctx.fillStyle = couleurCSS(canvas, "--texte-faible");
+  ctx.font = "11px 'JetBrains Mono', monospace";
+  ctx.fillText("70", 2, y(70) + 4);
+  ctx.fillText("30", 2, y(30) + 4);
+  if (dernier !== null && dernier !== undefined) {
+    ctx.textAlign = "right";
+    ctx.fillText("RSI " + Math.round(dernier), taille.largeur - 4, 12);
+  }
+}

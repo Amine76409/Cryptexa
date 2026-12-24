@@ -81,11 +81,13 @@
       <p id="prix-graphique">-</p>
       <p id="variation-graphique"></p>
       <canvas id="canvas-graphique" role="img" aria-label="Graphique du prix" width="600" height="250"></canvas>
+      <canvas id="canvas-rsi" role="img" aria-label="Indicateur RSI" hidden></canvas>
       <p id="info-graphique">En attente d'un premier prix</p>
       <div id="outils-graphique">
         <button type="button" class="petit-bouton" data-option="bougies">Bougies</button>
         <button type="button" class="petit-bouton" data-option="volumes">Volumes</button>
         <button type="button" class="petit-bouton" data-option="moyennes" title="Moyennes mobiles sur 7 et 25 points">Moyennes 7 / 25</button>
+        <button type="button" class="petit-bouton" data-option="rsi" title="Force des hausses et des baisses (14 points)">RSI</button>
       </div>
       <div id="periodes">
         <button data-periode="1J">1J</button>

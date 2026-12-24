@@ -1053,6 +1053,18 @@ em.baisse, strong.baisse, p.baisse, span.baisse { color: var(--rouge); }
   border-color: transparent;
 }
 
+#canvas-rsi {
+  width: 100%;
+  height: 100px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: var(--creux);
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+}
+
+#canvas-rsi:not([hidden]) { display: block; }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
