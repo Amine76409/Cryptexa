@@ -46,3 +46,21 @@ function calculerRSI(valeurs, n) {
   }
   return resultat;
 }
+
+// Les chiffres importants d'une période.
+function chiffresPeriode(points) {
+  let haut = -Infinity;
+  let bas = Infinity;
+  let somme = 0;
+  for (let i = 0; i < points.length; i++) {
+    haut = Math.max(haut, points[i].haut);
+    bas = Math.min(bas, points[i].bas);
+    somme += points[i].prix;
+  }
+  return {
+    haut: haut,
+    bas: bas,
+    moyenne: somme / points.length,
+    amplitude: (haut - bas) / bas * 100
+  };
+}

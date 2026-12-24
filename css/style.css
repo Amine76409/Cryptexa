@@ -1082,6 +1082,23 @@ em.baisse, strong.baisse, p.baisse, span.baisse { color: var(--rouge); }
 
 #graphique:fullscreen #canvas-graphique { height: 62vh; }
 
+#chiffres-graphique {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+#chiffres-graphique div {
+  padding: 8px 12px;
+  background: var(--verre);
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+}
+
+#chiffres-graphique dt { font-size: 0.75rem; color: var(--texte-doux); }
+#chiffres-graphique dd { font: 600 0.88rem var(--mono); overflow-wrap: anywhere; }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
