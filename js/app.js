@@ -334,6 +334,7 @@ async function changerGraphique(code) {
   const maDemande = demandeGraphique;
   $("titre-graphique").textContent = nomMonnaie(code) + " " + code + " / " + devise;
   $("info-graphique").textContent = "Chargement...";
+  lancerModules("graphique");
 
   const symbole = symbolePour(code, devise);
   const periode = PERIODES[periodeGraphique];
@@ -469,6 +470,7 @@ function toutAfficher() {
   afficherMarche();
   afficherSuivi();
   afficherPrixGraphique();
+  lancerModules("afficher");
 }
 
 // Demande les prix, et recommence toutes les 5 secondes si ça ne marche pas.
@@ -561,6 +563,8 @@ async function demarrer() {
   $("canvas-graphique").onpointerleave = quitterGraphique;
 
   await attendreLesPrix();
+  modulesPrets = true;
+  lancerModules("demarrer");
   toutAfficher();
   changerGraphique(monnaieGraphique);
 

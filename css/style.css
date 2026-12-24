@@ -280,21 +280,10 @@ main {
   margin: 0 auto;
   padding: 40px 0 80px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas:
-    "accueil accueil"
-    "convertir graphique"
-    "marche marche"
-    "suivi atouts";
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 
-#accueil { grid-area: accueil; }
-#convertir { grid-area: convertir; }
-#graphique { grid-area: graphique; }
-#marche { grid-area: marche; }
-#suivi { grid-area: suivi; }
-#atouts { grid-area: atouts; }
 
 main > section:not(#accueil) {
   position: relative;
@@ -1013,6 +1002,11 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+/* Une section qui prend toute la largeur */
+main > .large {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
@@ -1030,14 +1024,7 @@ a:focus-visible {
   }
 
   main {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "accueil"
-      "convertir"
-      "graphique"
-      "marche"
-      "suivi"
-      "atouts";
+    grid-template-columns: minmax(0, 1fr);
   }
 
   #accueil {
