@@ -1398,6 +1398,7 @@ h3 {
   nav {
     order: 3;
     width: 100%;
+    flex-wrap: wrap;
     justify-content: center;
     margin: 0;
   }
