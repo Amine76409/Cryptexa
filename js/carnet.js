@@ -9,6 +9,7 @@ function ouvrirCarnet() {
   }
   monnaieCarnet = monnaieGraphique;
   dernierCarnet = null;
+  viderTransactions();
   $("carnet-monnaie").textContent = nomMonnaie(monnaieCarnet);
   if (fluxCarnet) {
     fluxCarnet.onclose = null; // on change exprès : pas de reconnexion
@@ -19,13 +20,15 @@ function ouvrirCarnet() {
 
 function connecterCarnet() {
   const symbole = monnaieCarnet.toLowerCase() + "usdt";
-  const flux = new WebSocket(FLUX_BINANCE + symbole + "@depth10@1000ms");
+  const flux = new WebSocket(FLUX_BINANCE + symbole + "@depth10@1000ms/" + symbole + "@aggTrade");
   fluxCarnet = flux;
   flux.onmessage = function (evenement) {
     const message = JSON.parse(evenement.data);
     if (message.stream.includes("@depth")) {
       dernierCarnet = message.data;
       afficherCarnet();
+    } else {
+      recevoirTransaction(message.data);
     }
   };
   flux.onclose = function () {

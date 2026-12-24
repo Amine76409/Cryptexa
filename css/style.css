@@ -1290,6 +1290,21 @@ h3 {
 #acheteurs span:first-child { color: var(--vert); }
 #vendeurs span:first-child { color: var(--rouge); }
 
+#liste-transactions { list-style: none; min-height: 340px; }
+
+#liste-transactions li {
+  display: grid;
+  grid-template-columns: 1.1fr 0.8fr 1.4fr 1fr;
+  gap: 8px;
+  padding: 5px 8px;
+  font: 500 0.78rem var(--mono);
+  border-bottom: 1px solid var(--bord);
+}
+
+#liste-transactions span:last-child { text-align: right; }
+#liste-transactions .achat span:nth-child(2) { color: var(--vert); }
+#liste-transactions .vente span:nth-child(2) { color: var(--rouge); }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
