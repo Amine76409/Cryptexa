@@ -1,0 +1,12 @@
+{
+  "name": "Cryptexa",
+  "short_name": "Cryptexa",
+  "description": "Convertisseur de cryptomonnaies en temps réel",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04060d",
+  "theme_color": "#04060d",
+  "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
