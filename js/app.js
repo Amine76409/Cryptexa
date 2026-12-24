@@ -378,6 +378,10 @@ function afficherVariationGraphique() {
 }
 
 function redessinerAvec(survol) {
+  if (pointsCompares.length > 1 && pointsGraphique.length > 1) {
+    dessinerComparaison();
+    return;
+  }
   dessinerGraphique($("canvas-graphique"), pointsGraphique, {
     mode: optionsGraphique.bougies ? "bougies" : "ligne",
     volumes: optionsGraphique.volumes,
