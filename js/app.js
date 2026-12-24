@@ -380,6 +380,7 @@ function afficherVariationGraphique() {
 function redessinerAvec(survol) {
   dessinerGraphique($("canvas-graphique"), pointsGraphique, {
     mode: optionsGraphique.bougies ? "bougies" : "ligne",
+    volumes: optionsGraphique.volumes,
     survol: survol
   });
 }

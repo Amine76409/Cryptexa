@@ -70,6 +70,9 @@ function dessinerGraphique(canvas, points, options) {
   const bougies = options.mode === "bougies";
   const e = preparerEchelle(points, taille.largeur, taille.hauteur, bougies);
 
+  if (options.volumes) {
+    dessinerVolumes(ctx, canvas, points, e);
+  }
   if (bougies) {
     dessinerBougies(ctx, canvas, points, e);
   } else {
@@ -149,6 +152,29 @@ function dessinerBougies(ctx, canvas, points, e) {
     const y2 = e.y(Math.min(p.ouverture, p.prix));
     ctx.fillRect(e.xs[i] - largeur / 2, y1, largeur, Math.max(1, y2 - y1));
   }
+}
+
+// Les volumes échangés : des barres en bas du graphique.
+function dessinerVolumes(ctx, canvas, points, e) {
+  let maxi = 0;
+  for (let i = 0; i < points.length; i++) {
+    maxi = Math.max(maxi, points[i].volume);
+  }
+  if (maxi === 0) {
+    return;
+  }
+  const largeur = Math.max(1, (e.largeur - 2 * MARGE) / points.length * 0.65);
+  const bas = e.hauteur - MARGE_BAS;
+  const vert = couleurCSS(canvas, "--vert");
+  const rouge = couleurCSS(canvas, "--rouge");
+  ctx.globalAlpha = 0.35;
+  for (let i = 0; i < points.length; i++) {
+    const p = points[i];
+    const h = (p.volume / maxi) * (bas - MARGE) * 0.3;
+    ctx.fillStyle = p.prix >= p.ouverture ? vert : rouge;
+    ctx.fillRect(e.xs[i] - largeur / 2, bas - h, largeur, h);
+  }
+  ctx.globalAlpha = 1;
 }
 
 function dessinerSurvol(ctx, canvas, points, e, i) {
