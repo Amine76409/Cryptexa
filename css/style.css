@@ -1166,6 +1166,50 @@ em.baisse, strong.baisse, p.baisse, span.baisse { color: var(--rouge); }
 #messages .bien { border-left-color: var(--vert); }
 #messages .attention { border-left-color: var(--rouge); }
 
+.formulaire {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.formulaire label { margin: 0; }
+.formulaire input, .formulaire select { margin-top: 6px; }
+.formulaire button { min-height: 50px; }
+
+.lignes {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.lignes li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  background: var(--verre);
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+}
+
+.lignes span { flex: 1; }
+
+.lignes .retirer {
+  width: 32px;
+  height: 32px;
+  font-size: 1.2rem;
+  color: var(--texte-doux);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.lignes .retirer:hover { color: var(--rouge); background: var(--verre-fort); }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
