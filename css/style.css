@@ -1228,6 +1228,19 @@ em.baisse, strong.baisse, p.baisse, span.baisse { color: var(--rouge); }
 .lignes span { flex: 1 1 180px; }
 .lignes em { font: 600 0.85rem var(--mono); }
 
+#contenu-portefeuille {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+#liste-achats { flex: 1 1 320px; }
+#repartition:not([hidden]) { display: flex; align-items: center; gap: 16px; }
+#repartition svg { width: 150px; }
+#repartition ul { list-style: none; font: 500 0.85rem var(--mono); }
+#repartition i { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 3px; }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
