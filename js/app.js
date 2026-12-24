@@ -31,6 +31,34 @@ function remplirListes() {
   $("vers").value = devise;
 }
 
+function monnaieConnue(code) {
+  return MONNAIES.concat(DEVISES).some(function (m) { return m.code === code; });
+}
+
+// Remplit le convertisseur si les valeurs sont correctes.
+function reprendreConversion(c) {
+  if (!c) {
+    return;
+  }
+  if (parseFloat(c.montant) >= 0) {
+    $("montant").value = parseFloat(c.montant);
+  }
+  if (monnaieConnue(c.depuis)) {
+    $("depuis").value = c.depuis;
+  }
+  if (monnaieConnue(c.vers)) {
+    $("vers").value = c.vers;
+  }
+}
+
+// Quand le visiteur change quelque chose : on calcule et on garde.
+function conversionChangee() {
+  convertir();
+  garderReglage("conversion", {
+    montant: $("montant").value, depuis: $("depuis").value, vers: $("vers").value
+  });
+}
+
 function convertir() {
   const montant = Math.max(0, parseFloat($("montant").value) || 0);
   const depuis = $("depuis").value;
@@ -295,7 +323,11 @@ function afficherPrixGraphique() {
 function changerDevise(nouvelle) {
   devise = nouvelle;
   garderReglage("devise", devise);
-  $("vers").value = devise;
+  // On ne change "Vers" que si c'est déjà EUR ou USD.
+  if (["EUR", "USD"].includes($("vers").value)) {
+    $("vers").value = devise;
+  }
+  conversionChangee();
   marquerActifs();
   toutAfficher();
   changerGraphique(monnaieGraphique);
@@ -362,15 +394,17 @@ async function demarrer() {
   construireMarche();
   marquerActifs();
 
-  $("montant").oninput = convertir;
-  $("depuis").onchange = convertir;
-  $("vers").onchange = convertir;
+  reprendreConversion(lireReglage("conversion", null));
+
+  $("montant").oninput = conversionChangee;
+  $("depuis").onchange = conversionChangee;
+  $("vers").onchange = conversionChangee;
   $("recherche").oninput = afficherMarche;
   $("inverser").onclick = function () {
     const temp = $("depuis").value;
     $("depuis").value = $("vers").value;
     $("vers").value = temp;
-    convertir();
+    conversionChangee();
   };
 
   $("copier").onclick = function () {
@@ -380,7 +414,7 @@ async function demarrer() {
   document.querySelectorAll("#montants-rapides button").forEach(function (b) {
     b.onclick = function () {
       $("montant").value = b.dataset.montant;
-      convertir();
+      conversionChangee();
     };
   });
 
