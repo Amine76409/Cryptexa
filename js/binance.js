@@ -32,18 +32,18 @@ async function chargerPrix() {
       continue;
     }
     symbolesExistants.push(t.symbol);
-    enregistrerPrix(t.symbol, t.lastPrice, t.openPrice, Date.now());
+    enregistrerPrix(t.symbol, t.lastPrice, t.openPrice, Date.now(), t.quoteVolume);
   }
 }
 
-function enregistrerPrix(symbole, dernier, ouverture, heure) {
+function enregistrerPrix(symbole, dernier, ouverture, heure, volume) {
   const p = parseFloat(dernier);
   const o = parseFloat(ouverture);
   let variation = 0;
   if (o > 0) {
     variation = ((p - o) / o) * 100;
   }
-  prix[symbole] = { prix: p, variation: variation, heure: new Date(heure) };
+  prix[symbole] = { prix: p, variation: variation, heure: new Date(heure), volume: parseFloat(volume) || 0 };
 }
 
 function paireExiste(symbole) {
@@ -66,7 +66,7 @@ function ouvrirFlux(symboles) {
   flux.onmessage = function (evenement) {
     const message = JSON.parse(evenement.data);
     const t = message.data;
-    enregistrerPrix(t.s, t.c, t.o, t.E);
+    enregistrerPrix(t.s, t.c, t.o, t.E, t.q);
     quandPrixChange(t.s);
   };
 
