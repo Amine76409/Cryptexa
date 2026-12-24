@@ -51,6 +51,7 @@ function garderAchats() {
     return li;
   }));
   afficherPortefeuille();
+  afficherRepartition();
 }
 
 function afficherPortefeuille() {
