@@ -1039,6 +1039,20 @@ em.baisse, strong.baisse, p.baisse, span.baisse { color: var(--rouge); }
   to { transform: translateX(-50%); }
 }
 
+#outils-graphique {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.petit-bouton.actif {
+  color: #fff;
+  background: linear-gradient(135deg, var(--bleu), var(--violet));
+  border-color: transparent;
+}
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;

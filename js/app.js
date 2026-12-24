@@ -3,6 +3,9 @@ let devise = lireDevise();
 let monnaieGraphique = "BTC";
 let periodeGraphique = "1J";
 let demandeGraphique = 0;
+
+// Ce qui est allumé sur le graphique, par exemple { bougies: true }
+const optionsGraphique = lireReglage("options-graphique", {}) || {};
 let pointsGraphique = [];
 let deviseGraphique = "EUR";
 let sourceGraphique = "En attente d'un premier prix";
@@ -374,8 +377,31 @@ function afficherVariationGraphique() {
   element.className = variation >= 0 ? "hausse" : "baisse";
 }
 
+function redessinerAvec(survol) {
+  dessinerGraphique($("canvas-graphique"), pointsGraphique, {
+    mode: optionsGraphique.bougies ? "bougies" : "ligne",
+    survol: survol
+  });
+}
+
 function redessiner() {
-  dessinerGraphique($("canvas-graphique"), pointsGraphique, null);
+  redessinerAvec(null);
+}
+
+// Allume ou éteint une option du graphique.
+function basculerOption(nom) {
+  optionsGraphique[nom] = !optionsGraphique[nom];
+  garderReglage("options-graphique", optionsGraphique);
+  marquerOptions();
+  redessiner();
+}
+
+function marquerOptions() {
+  document.querySelectorAll("[data-option]").forEach(function (b) {
+    const allume = Boolean(optionsGraphique[b.dataset.option]);
+    b.classList.toggle("actif", allume);
+    b.setAttribute("aria-pressed", allume);
+  });
 }
 
 // Montre le prix et la date du point sous la souris.
@@ -386,7 +412,7 @@ function survolerGraphique(evenement) {
   const canvas = $("canvas-graphique");
   const i = pointSousSouris(canvas, pointsGraphique, evenement.offsetX);
   const point = pointsGraphique[i];
-  dessinerGraphique(canvas, pointsGraphique, i);
+  redessinerAvec(i);
   $("info-graphique").textContent = formaterDate(point.heure) + " : " +
     formaterNombre(point.prix) + " " + deviseGraphique;
 }
@@ -556,6 +582,13 @@ async function demarrer() {
       changerTri(b.dataset.tri);
     };
   });
+
+  document.querySelectorAll("[data-option]").forEach(function (b) {
+    b.onclick = function () {
+      basculerOption(b.dataset.option);
+    };
+  });
+  marquerOptions();
 
   window.addEventListener("resize", redessiner);
   document.addEventListener("keydown", raccourcis);

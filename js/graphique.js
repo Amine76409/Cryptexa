@@ -33,59 +33,55 @@ function pointSousSouris(canvas, points, x) {
   return Math.max(0, Math.min(points.length - 1, i));
 }
 
-// "survol" est le numéro du point à montrer (ou null).
-function dessinerGraphique(canvas, points, survol) {
-  const taille = ajusterCanvas(canvas);
-  const ctx = canvas.getContext("2d");
-  const largeur = taille.largeur;
-  const hauteur = taille.hauteur;
-  const marge = MARGE;
+function couleurCSS(canvas, nom) {
+  return getComputedStyle(canvas).getPropertyValue(nom).trim();
+}
 
-  ctx.clearRect(0, 0, largeur, hauteur);
-
-  if (points.length < 2) {
-    return;
-  }
-
-  let mini = points[0].prix;
-  let maxi = points[0].prix;
-  for (let i = 1; i < points.length; i++) {
-    if (points[i].prix < mini) mini = points[i].prix;
-    if (points[i].prix > maxi) maxi = points[i].prix;
+// Calcule où placer chaque point : e.xs[i] et e.y(prix)
+function preparerEchelle(points, largeur, hauteur, bougies) {
+  let mini = Infinity;
+  let maxi = -Infinity;
+  for (let i = 0; i < points.length; i++) {
+    mini = Math.min(mini, bougies ? points[i].bas : points[i].prix);
+    maxi = Math.max(maxi, bougies ? points[i].haut : points[i].prix);
   }
   if (maxi === mini) {
     maxi = mini + 1;
   }
+  const xs = points.map(function (p, i) {
+    return MARGE + (i / (points.length - 1)) * (largeur - 2 * MARGE);
+  });
+  function y(prix) {
+    return hauteur - MARGE_BAS - ((prix - mini) / (maxi - mini)) * (hauteur - MARGE - MARGE_BAS);
+  }
+  return { mini: mini, maxi: maxi, xs: xs, y: y, largeur: largeur, hauteur: hauteur };
+}
 
-  const monte = points[points.length - 1].prix >= points[0].prix;
-  const couleurA = monte ? "#22d3ee" : "#ff4d6d";
-  const couleurB = monte ? "#a855f7" : "#ff8a5c";
-
-  const xs = [];
-  const ys = [];
-  for (let i = 0; i < points.length; i++) {
-    xs.push(marge + (i / (points.length - 1)) * (largeur - 2 * marge));
-    ys.push(hauteur - MARGE_BAS - ((points[i].prix - mini) / (maxi - mini)) * (hauteur - marge - MARGE_BAS));
+// options.mode   : "ligne" ou "bougies"
+// options.survol : le numéro du point à montrer (ou null)
+function dessinerGraphique(canvas, points, options) {
+  const taille = ajusterCanvas(canvas);
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, taille.largeur, taille.hauteur);
+  if (points.length < 2) {
+    return;
   }
 
-  const remplissage = ctx.createLinearGradient(0, marge, 0, hauteur);
-  remplissage.addColorStop(0, monte ? "rgba(61, 123, 255, 0.35)" : "rgba(255, 77, 109, 0.35)");
-  remplissage.addColorStop(1, "rgba(0, 0, 0, 0)");
+  const bougies = options.mode === "bougies";
+  const e = preparerEchelle(points, taille.largeur, taille.hauteur, bougies);
 
-  ctx.beginPath();
-  ctx.moveTo(xs[0], hauteur);
-  for (let i = 0; i < xs.length; i++) {
-    ctx.lineTo(xs[i], ys[i]);
+  if (bougies) {
+    dessinerBougies(ctx, canvas, points, e);
+  } else {
+    dessinerLigne(ctx, canvas, points, e);
   }
-  ctx.lineTo(xs[xs.length - 1], hauteur);
-  ctx.closePath();
-  ctx.fillStyle = remplissage;
-  ctx.fill();
+  if (options.survol !== null) {
+    dessinerSurvol(ctx, canvas, points, e, options.survol);
+  }
+  dessinerTextes(ctx, canvas, points, e);
+}
 
-  const trait = ctx.createLinearGradient(0, 0, largeur, 0);
-  trait.addColorStop(0, couleurA);
-  trait.addColorStop(1, couleurB);
-
+function tracer(ctx, xs, ys) {
   ctx.beginPath();
   for (let i = 0; i < xs.length; i++) {
     if (i === 0) {
@@ -94,6 +90,30 @@ function dessinerGraphique(canvas, points, survol) {
       ctx.lineTo(xs[i], ys[i]);
     }
   }
+}
+
+function dessinerLigne(ctx, canvas, points, e) {
+  const monte = points[points.length - 1].prix >= points[0].prix;
+  const couleurA = monte ? "#22d3ee" : "#ff4d6d";
+  const couleurB = monte ? "#a855f7" : "#ff8a5c";
+  const ys = points.map(function (p) { return e.y(p.prix); });
+  const bas = e.hauteur - MARGE_BAS;
+
+  // Le dégradé sous la courbe
+  const remplissage = ctx.createLinearGradient(0, MARGE, 0, bas);
+  remplissage.addColorStop(0, monte ? "rgba(61, 123, 255, 0.35)" : "rgba(255, 77, 109, 0.35)");
+  remplissage.addColorStop(1, "rgba(61, 123, 255, 0)");
+  tracer(ctx, e.xs, ys);
+  ctx.lineTo(e.xs[e.xs.length - 1], bas);
+  ctx.lineTo(e.xs[0], bas);
+  ctx.closePath();
+  ctx.fillStyle = remplissage;
+  ctx.fill();
+
+  const trait = ctx.createLinearGradient(0, 0, e.largeur, 0);
+  trait.addColorStop(0, couleurA);
+  trait.addColorStop(1, couleurB);
+  tracer(ctx, e.xs, ys);
   ctx.strokeStyle = trait;
   ctx.lineWidth = 2.5;
   ctx.lineJoin = "round";
@@ -101,43 +121,65 @@ function dessinerGraphique(canvas, points, survol) {
   ctx.shadowBlur = 14;
   ctx.stroke();
 
-  const dernierX = xs[xs.length - 1];
-  const dernierY = ys[ys.length - 1];
   ctx.beginPath();
-  ctx.arc(dernierX, dernierY, 4.5, 0, Math.PI * 2);
-  ctx.fillStyle = getComputedStyle(canvas).getPropertyValue("--texte");
-  ctx.shadowColor = couleurB;
-  ctx.shadowBlur = 18;
+  ctx.arc(e.xs[e.xs.length - 1], ys[ys.length - 1], 4.5, 0, Math.PI * 2);
+  ctx.fillStyle = couleurCSS(canvas, "--texte");
   ctx.fill();
   ctx.shadowBlur = 0;
+}
 
-  if (survol !== null && survol !== undefined) {
-    ctx.beginPath();
-    ctx.moveTo(xs[survol], 0);
-    ctx.lineTo(xs[survol], hauteur);
-    ctx.strokeStyle = "rgba(140, 155, 200, 0.5)";
+// Une bougie : le trait va du plus bas au plus haut,
+// le rectangle va de l'ouverture à la fermeture.
+function dessinerBougies(ctx, canvas, points, e) {
+  const vert = couleurCSS(canvas, "--vert");
+  const rouge = couleurCSS(canvas, "--rouge");
+  const largeur = Math.max(1, (e.largeur - 2 * MARGE) / points.length * 0.65);
+
+  for (let i = 0; i < points.length; i++) {
+    const p = points[i];
+    const couleur = p.prix >= p.ouverture ? vert : rouge;
+    ctx.strokeStyle = couleur;
+    ctx.fillStyle = couleur;
     ctx.lineWidth = 1;
-    ctx.stroke();
-
     ctx.beginPath();
-    ctx.arc(xs[survol], ys[survol], 5, 0, Math.PI * 2);
-    ctx.fillStyle = couleurB;
-    ctx.fill();
+    ctx.moveTo(e.xs[i], e.y(p.haut));
+    ctx.lineTo(e.xs[i], e.y(p.bas));
+    ctx.stroke();
+    const y1 = e.y(Math.max(p.ouverture, p.prix));
+    const y2 = e.y(Math.min(p.ouverture, p.prix));
+    ctx.fillRect(e.xs[i] - largeur / 2, y1, largeur, Math.max(1, y2 - y1));
   }
+}
 
-  ctx.fillStyle = getComputedStyle(canvas).getPropertyValue("--texte-faible");
+function dessinerSurvol(ctx, canvas, points, e, i) {
+  ctx.beginPath();
+  ctx.moveTo(e.xs[i], 0);
+  ctx.lineTo(e.xs[i], e.hauteur - MARGE_BAS);
+  ctx.strokeStyle = "rgba(140, 155, 200, 0.6)";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(e.xs[i], e.y(points[i].prix), 5, 0, Math.PI * 2);
+  ctx.fillStyle = couleurCSS(canvas, "--or");
+  ctx.fill();
+}
+
+function dessinerTextes(ctx, canvas, points, e) {
+  ctx.fillStyle = couleurCSS(canvas, "--texte-faible");
   ctx.font = "11px 'JetBrains Mono', monospace";
-  ctx.fillText(formaterNombre(maxi), 4, 14);
-  ctx.fillText(formaterNombre(mini), 4, hauteur - MARGE_BAS + 14);
+  ctx.textAlign = "left";
+  ctx.fillText(formaterNombre(e.maxi), 4, 14);
+  ctx.fillText(formaterNombre(e.mini), 4, e.hauteur - MARGE_BAS + 14);
 
   // Le début, le milieu et la fin de la période
   const milieu = Math.floor(points.length / 2);
-  ctx.textAlign = "left";
-  ctx.fillText(dateCourte(points, 0), xs[0], hauteur - 4);
+  const fin = points.length - 1;
+  ctx.fillText(dateCourte(points, 0), e.xs[0], e.hauteur - 4);
   ctx.textAlign = "center";
-  ctx.fillText(dateCourte(points, milieu), xs[milieu], hauteur - 4);
+  ctx.fillText(dateCourte(points, milieu), e.xs[milieu], e.hauteur - 4);
   ctx.textAlign = "right";
-  ctx.fillText(dateCourte(points, points.length - 1), dernierX, hauteur - 4);
+  ctx.fillText(dateCourte(points, fin), e.xs[fin], e.hauteur - 4);
 }
 
 // L'heure pour une journée, le jour pour quelques mois, l'année au-delà.
