@@ -160,6 +160,19 @@
       <ul id="liste-alertes" class="lignes"></ul>
     </section>
 
+    <section id="portefeuille" class="large">
+      <h2>Portefeuille virtuel</h2>
+      <p class="aide">Ajoute des achats pour de faux et suis leur valeur en direct. Aucun argent réel, tout reste dans ton navigateur.</p>
+      <form id="form-achat" class="formulaire">
+        <label>Monnaie <select id="achat-code"></select></label>
+        <label>Quantité <input type="number" id="achat-quantite" min="0" step="any" required></label>
+        <label><span id="achat-nom-prix">Prix d'achat</span> <input type="number" id="achat-prix" min="0" step="any" placeholder="Vide = prix actuel"></label>
+        <button type="submit" class="petit-bouton">Ajouter</button>
+      </form>
+      <p id="total-portefeuille">-</p>
+      <ul id="liste-achats" class="lignes"></ul>
+    </section>
+
     <section id="atouts" class="large">
       <h2>Atouts</h2>
       <ul>
@@ -199,6 +212,7 @@
   <script src="js/meteo.js"></script>
   <script src="js/export.js"></script>
   <script src="js/alertes.js"></script>
+  <script src="js/portefeuille.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

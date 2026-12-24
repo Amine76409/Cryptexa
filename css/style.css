@@ -1212,6 +1212,13 @@ em.baisse, strong.baisse, p.baisse, span.baisse { color: var(--rouge); }
 
 #activer-notifications { margin-bottom: 14px; }
 
+#total-portefeuille {
+  margin-bottom: 14px;
+  font: 700 1.3rem var(--mono);
+}
+
+.lignes strong { font-family: var(--mono); text-align: right; }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
