@@ -1243,6 +1243,11 @@ em.baisse, strong.baisse, p.baisse, span.baisse { color: var(--rouge); }
 
 #actions-portefeuille { display: flex; gap: 8px; margin-bottom: 16px; }
 
+#resultat-machine {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
