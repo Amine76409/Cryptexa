@@ -1114,6 +1114,33 @@ em.baisse, strong.baisse, p.baisse, span.baisse { color: var(--rouge); }
 .mini.monte-24h polyline { stroke: var(--vert); }
 .mini.baisse-24h polyline { stroke: var(--rouge); }
 
+.aide {
+  margin: -10px 0 16px;
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+}
+
+#cases-carte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#cases-carte button {
+  flex: 1 1 92px;
+  min-height: 78px;
+  padding: 10px;
+  font: 500 0.82rem var(--mono);
+  color: #fff;
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.5s, transform 0.2s;
+}
+
+#cases-carte button:hover { transform: scale(1.04); }
+#cases-carte b { display: block; font-size: 1.05rem; }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
