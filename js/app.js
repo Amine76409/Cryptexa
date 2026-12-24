@@ -248,17 +248,50 @@ function basculerSuivi(code) {
   afficherSuivi();
 }
 
+// Crée une carte de suivi : un bouton pour le graphique, un pour retirer.
+function creerCarteSuivi(code) {
+  const li = document.createElement("li");
+
+  const ouvrir = document.createElement("button");
+  ouvrir.className = "ouvrir";
+  ouvrir.innerHTML = "<strong></strong><span></span><em></em>";
+  ouvrir.querySelector("strong").textContent = nomMonnaie(code);
+  ouvrir.onclick = function () {
+    changerGraphique(code);
+    $("graphique").scrollIntoView({ block: "center" });
+  };
+  li.appendChild(ouvrir);
+
+  const retirer = document.createElement("button");
+  retirer.className = "retirer";
+  retirer.textContent = "×";
+  retirer.setAttribute("aria-label", "Ne plus suivre " + nomMonnaie(code));
+  retirer.onclick = function () {
+    basculerSuivi(code);
+  };
+  li.appendChild(retirer);
+  return li;
+}
+
 function afficherSuivi() {
   const liste = $("liste-suivi");
-  liste.innerHTML = "";
   $("suivi-vide").hidden = suivies.length > 0;
 
+  // On refait les cartes seulement si la liste a changé.
+  if (liste.dataset.codes !== suivies.join()) {
+    liste.dataset.codes = suivies.join();
+    liste.replaceChildren(...suivies.map(creerCarteSuivi));
+  }
+
   for (let i = 0; i < suivies.length; i++) {
-    const code = suivies[i];
-    const taux = trouverTaux(code, devise);
-    const li = document.createElement("li");
-    li.textContent = nomMonnaie(code) + " : " + (taux ? formaterNombre(taux.taux) + " " + devise : "-");
-    liste.appendChild(li);
+    const carte = liste.children[i];
+    const taux = trouverTaux(suivies[i], devise);
+    const info = prix[symbolePour(suivies[i], devise)];
+    ecrire(carte.querySelector("span"), taux ? formaterNombre(taux.taux) + " " + devise : "-");
+    if (info) {
+      ecrire(carte.querySelector("em"), formaterVariation(info.variation));
+      carte.querySelector("em").className = info.variation >= 0 ? "hausse" : "baisse";
+    }
   }
 }
 
