@@ -95,3 +95,9 @@ function formaterNombre(n) {
 function formaterHeure(date) {
   return date.toLocaleTimeString("fr-FR");
 }
+
+function formaterDate(heure) {
+  return new Date(heure).toLocaleString("fr-FR", {
+    day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+  });
+}
