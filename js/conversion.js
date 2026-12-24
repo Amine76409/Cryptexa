@@ -109,3 +109,8 @@ function formaterDate(heure) {
     day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
   });
 }
+
+// Écrit un grand nombre en court : 1 250 000 -> 1,3 M
+function formaterGrand(n) {
+  return n.toLocaleString("fr-FR", { notation: "compact", maximumFractionDigits: 1 });
+}

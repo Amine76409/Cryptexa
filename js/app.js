@@ -423,8 +423,15 @@ function survolerGraphique(evenement) {
   const i = pointSousSouris(canvas, pointsGraphique, evenement.offsetX);
   const point = pointsGraphique[i];
   redessinerAvec(i);
-  $("info-graphique").textContent = formaterDate(point.heure) + " : " +
-    formaterNombre(point.prix) + " " + deviseGraphique;
+  let texte = formaterDate(point.heure) + " : " + formaterNombre(point.prix) + " " + deviseGraphique;
+  if (optionsGraphique.bougies) {
+    texte += " (ouverture " + formaterNombre(point.ouverture) +
+      ", haut " + formaterNombre(point.haut) + ", bas " + formaterNombre(point.bas) + ")";
+  }
+  if (optionsGraphique.volumes) {
+    texte += " · volume " + formaterGrand(point.volume);
+  }
+  $("info-graphique").textContent = texte;
 }
 
 function quitterGraphique() {
