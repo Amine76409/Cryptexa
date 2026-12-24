@@ -1141,6 +1141,31 @@ em.baisse, strong.baisse, p.baisse, span.baisse { color: var(--rouge); }
 #cases-carte button:hover { transform: scale(1.04); }
 #cases-carte b { display: block; font-size: 1.05rem; }
 
+#messages {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100;
+  display: grid;
+  gap: 10px;
+  max-width: min(360px, calc(100vw - 40px));
+}
+
+#messages p {
+  padding: 14px 18px;
+  font-weight: 600;
+  color: var(--texte);
+  background: var(--fond-2);
+  border: 1px solid var(--bord-fort);
+  border-left: 4px solid var(--bleu);
+  border-radius: 12px;
+  box-shadow: 0 14px 40px -12px rgba(0, 0, 0, 0.6);
+  animation: apparaitre 0.35s both;
+}
+
+#messages .bien { border-left-color: var(--vert); }
+#messages .attention { border-left-color: var(--rouge); }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
