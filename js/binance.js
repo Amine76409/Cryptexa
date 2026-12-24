@@ -100,7 +100,14 @@ async function chargerHistorique(symbole, intervalle, limite) {
     "&interval=" + intervalle + "&limit=" + limite);
 
   const points = donnees.map(function (b) {
-    return { heure: b[0], prix: parseFloat(b[4]) };
+    return {
+      heure: b[0],
+      ouverture: parseFloat(b[1]),
+      haut: parseFloat(b[2]),
+      bas: parseFloat(b[3]),
+      prix: parseFloat(b[4]),
+      volume: parseFloat(b[7])
+    };
   });
   historiques[cle] = { heure: Date.now(), points: points };
   return points;
