@@ -18,6 +18,10 @@ async function chargerPrix() {
   symbolesExistants = [];
   for (let i = 0; i < donnees.length; i++) {
     const t = donnees[i];
+    // Une paire arrêtée par Binance a un prix à 0 : on ne la garde pas.
+    if (parseFloat(t.lastPrice) <= 0) {
+      continue;
+    }
     symbolesExistants.push(t.symbol);
     enregistrerPrix(t.symbol, t.lastPrice, t.openPrice, Date.now());
   }
