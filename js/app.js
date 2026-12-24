@@ -145,6 +145,19 @@ function ecrire(element, texte) {
   }
 }
 
+// Colore le prix un court instant quand il monte ou descend.
+function clignoter(cases, nouveau) {
+  const ancien = cases.dernier;
+  cases.dernier = nouveau;
+  if (ancien === undefined || ancien === nouveau || cases.devise !== devise) {
+    cases.devise = devise;
+    return;
+  }
+  cases.prix.className = "";
+  void cases.prix.offsetWidth; // relance l'animation
+  cases.prix.className = nouveau > ancien ? "monte" : "descend";
+}
+
 function afficherMarche() {
   const recherche = $("recherche").value.trim().toLowerCase();
   let nombre = 0;
@@ -162,6 +175,9 @@ function afficherMarche() {
     const info = prix[symbolePour(m.code, devise)];
 
     ecrire(cases.prix, taux ? formaterNombre(taux.taux) + " " + devise : "-");
+    if (taux) {
+      clignoter(cases, taux.taux);
+    }
     ecrire(cases.variation, info ? formaterVariation(info.variation) : "-");
     if (info) {
       cases.variation.className = info.variation >= 0 ? "hausse" : "baisse";
