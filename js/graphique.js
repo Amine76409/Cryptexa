@@ -78,6 +78,10 @@ function dessinerGraphique(canvas, points, options) {
   } else {
     dessinerLigne(ctx, canvas, points, e);
   }
+  if (options.moyennes) {
+    dessinerMoyenne(ctx, points, e, 7, "#f5a623");
+    dessinerMoyenne(ctx, points, e, 25, "#ec4899");
+  }
   if (options.survol !== null) {
     dessinerSurvol(ctx, canvas, points, e, options.survol);
   }
@@ -152,6 +156,23 @@ function dessinerBougies(ctx, canvas, points, e) {
     const y2 = e.y(Math.min(p.ouverture, p.prix));
     ctx.fillRect(e.xs[i] - largeur / 2, y1, largeur, Math.max(1, y2 - y1));
   }
+}
+
+function dessinerMoyenne(ctx, points, e, n, couleur) {
+  const prix = points.map(function (p) { return p.prix; });
+  const moyennes = moyenneMobile(prix, n);
+  const xs = [];
+  const ys = [];
+  for (let i = 0; i < moyennes.length; i++) {
+    if (moyennes[i] !== null) {
+      xs.push(e.xs[i]);
+      ys.push(e.y(moyennes[i]));
+    }
+  }
+  tracer(ctx, xs, ys);
+  ctx.strokeStyle = couleur;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
 }
 
 // Les volumes échangés : des barres en bas du graphique.

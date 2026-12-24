@@ -381,6 +381,7 @@ function redessinerAvec(survol) {
   dessinerGraphique($("canvas-graphique"), pointsGraphique, {
     mode: optionsGraphique.bougies ? "bougies" : "ligne",
     volumes: optionsGraphique.volumes,
+    moyennes: optionsGraphique.moyennes,
     survol: survol
   });
 }
