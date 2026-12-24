@@ -1336,6 +1336,27 @@ h3 {
 #jeu-descend { background: #b8203f; }
 #message-jeu { min-height: 1.6em; font-weight: 600; }
 
+.confettis {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confettis i {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 15px;
+  border-radius: 2px;
+  animation: tomber linear both;
+}
+
+@keyframes tomber {
+  to { transform: translateY(108vh) rotate(720deg); }
+}
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;

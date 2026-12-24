@@ -60,6 +60,8 @@ function finirPartie(choix, debut) {
   if (serieJeu > recordJeu) {
     recordJeu = serieJeu;
     garderReglage("record-jeu", recordJeu);
+    message.textContent += " Nouveau record !";
+    lancerConfettis();
   }
   partieEnCours = false;
   activerJeu(true);
