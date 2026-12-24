@@ -839,6 +839,24 @@ footer {
 #variation-graphique.hausse { color: var(--vert); }
 #variation-graphique.baisse { color: var(--rouge); }
 
+thead button {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+thead button:hover,
+th[aria-sort] button {
+  color: var(--cyan);
+}
+
+th[aria-sort="ascending"] button::after { content: " ↑"; }
+th[aria-sort="descending"] button::after { content: " ↓"; }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
