@@ -21,6 +21,7 @@ function ajusterCanvas(canvas) {
 }
 
 const MARGE = 20;
+const MARGE_BAS = 34; // place pour les dates
 
 // Trouve le point le plus proche de la souris.
 function pointSousSouris(canvas, points, x) {
@@ -64,7 +65,7 @@ function dessinerGraphique(canvas, points, survol) {
   const ys = [];
   for (let i = 0; i < points.length; i++) {
     xs.push(marge + (i / (points.length - 1)) * (largeur - 2 * marge));
-    ys.push(hauteur - marge - ((points[i].prix - mini) / (maxi - mini)) * (hauteur - 2 * marge));
+    ys.push(hauteur - MARGE_BAS - ((points[i].prix - mini) / (maxi - mini)) * (hauteur - marge - MARGE_BAS));
   }
 
   const remplissage = ctx.createLinearGradient(0, marge, 0, hauteur);
@@ -127,5 +128,28 @@ function dessinerGraphique(canvas, points, survol) {
   ctx.fillStyle = "#5d6788";
   ctx.font = "11px 'JetBrains Mono', monospace";
   ctx.fillText(formaterNombre(maxi), 4, 14);
-  ctx.fillText(formaterNombre(mini), 4, hauteur - 6);
+  ctx.fillText(formaterNombre(mini), 4, hauteur - MARGE_BAS + 14);
+
+  // Le début, le milieu et la fin de la période
+  const milieu = Math.floor(points.length / 2);
+  ctx.textAlign = "left";
+  ctx.fillText(dateCourte(points, 0), xs[0], hauteur - 4);
+  ctx.textAlign = "center";
+  ctx.fillText(dateCourte(points, milieu), xs[milieu], hauteur - 4);
+  ctx.textAlign = "right";
+  ctx.fillText(dateCourte(points, points.length - 1), dernierX, hauteur - 4);
+}
+
+// L'heure pour une journée, le jour pour quelques mois, l'année au-delà.
+function dateCourte(points, i) {
+  const UN_JOUR = 24 * 3600 * 1000;
+  const duree = points[points.length - 1].heure - points[0].heure;
+  const date = new Date(points[i].heure);
+  if (duree <= 2 * UN_JOUR) {
+    return date.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  }
+  if (duree <= 200 * UN_JOUR) {
+    return date.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+  }
+  return date.toLocaleDateString("fr-FR", { month: "short", year: "numeric" });
 }
