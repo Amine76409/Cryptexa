@@ -3,6 +3,7 @@ let devise = lireDevise();
 let monnaieGraphique = "BTC";
 let periodeGraphique = "1J";
 let demandeGraphique = 0;
+let pointsGraphique = [];
 
 let suivies = lireSuivies();
 
@@ -155,7 +156,8 @@ async function changerGraphique(code) {
     if (maDemande !== demandeGraphique) {
       return;
     }
-    dessinerGraphique($("canvas-graphique"), points);
+    pointsGraphique = points;
+    redessiner();
     $("info-graphique").textContent = "Source : " + symbole;
   } catch (erreur) {
     if (maDemande !== demandeGraphique) {
@@ -164,6 +166,10 @@ async function changerGraphique(code) {
     $("info-graphique").textContent = "Historique indisponible pour l'instant. Il sera rechargé au retour du réseau.";
   }
   afficherPrixGraphique();
+}
+
+function redessiner() {
+  dessinerGraphique($("canvas-graphique"), pointsGraphique);
 }
 
 function afficherPrixGraphique() {
@@ -250,6 +256,8 @@ async function demarrer() {
       changerGraphique(monnaieGraphique);
     };
   });
+
+  window.addEventListener("resize", redessiner);
 
   await attendreLesPrix();
   toutAfficher();

@@ -587,7 +587,7 @@ input[type="number"]::-webkit-outer-spin-button {
 #canvas-graphique {
   display: block;
   width: 100%;
-  height: auto;
+  height: 280px;
   padding: 10px;
   background:
     linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 100% 25%,
