@@ -32,19 +32,23 @@ function remplirListes() {
 }
 
 function convertir() {
-  const montant = parseFloat($("montant").value) || 0;
+  const montant = Math.max(0, parseFloat($("montant").value) || 0);
   const depuis = $("depuis").value;
   const vers = $("vers").value;
 
   const resultat = trouverTaux(depuis, vers);
   if (!resultat) {
     $("resultat").textContent = "Taux indisponible";
+    $("taux-unite").textContent = "";
     $("chemin").textContent = "-";
     return;
   }
 
   const total = montant * resultat.taux;
   $("resultat").textContent = montant + " " + depuis + " = " + formaterNombre(total) + " " + vers;
+  // Le taux pour 1 unité, dans les deux sens
+  $("taux-unite").textContent = "1 " + depuis + " = " + formaterNombre(resultat.taux) + " " + vers +
+    "  ·  1 " + vers + " = " + formaterNombre(1 / resultat.taux) + " " + depuis;
   $("chemin").textContent = "Chemin : " + resultat.chemin;
 
   if (fluxOuvert) {

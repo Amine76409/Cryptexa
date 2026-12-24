@@ -869,6 +869,12 @@ td.descend { animation: flash-rouge 0.9s ease-out; }
   from { background: rgba(255, 77, 109, 0.3); }
 }
 
+#taux-unite {
+  margin-top: 12px;
+  font: 500 0.85rem var(--mono);
+  color: var(--texte-doux);
+}
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
