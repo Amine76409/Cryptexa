@@ -92,6 +92,14 @@ function formaterNombre(n) {
   });
 }
 
+// Écrit une variation : +1,25 % ou -0,40 %
+function formaterVariation(v) {
+  const signe = v > 0 ? "+" : "";
+  return signe + v.toLocaleString("fr-FR", {
+    minimumFractionDigits: 2, maximumFractionDigits: 2
+  }) + " %";
+}
+
 function formaterHeure(date) {
   return date.toLocaleTimeString("fr-FR");
 }
