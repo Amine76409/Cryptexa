@@ -7,10 +7,24 @@ const PERIODES = {
   "TOUT": { intervalle: "1w", limite: 1000 }
 };
 
+// Donne au canvas la vraie taille de l'écran, sinon le dessin est flou.
+function ajusterCanvas(canvas) {
+  const style = getComputedStyle(canvas);
+  const largeur = canvas.clientWidth - parseFloat(style.paddingLeft) * 2;
+  const hauteur = canvas.clientHeight - parseFloat(style.paddingTop) * 2;
+  const densite = window.devicePixelRatio || 1;
+
+  canvas.width = Math.round(largeur * densite);
+  canvas.height = Math.round(hauteur * densite);
+  canvas.getContext("2d").setTransform(densite, 0, 0, densite, 0, 0);
+  return { largeur: largeur, hauteur: hauteur };
+}
+
 function dessinerGraphique(canvas, points) {
+  const taille = ajusterCanvas(canvas);
   const ctx = canvas.getContext("2d");
-  const largeur = canvas.width;
-  const hauteur = canvas.height;
+  const largeur = taille.largeur;
+  const hauteur = taille.hauteur;
   const marge = 20;
 
   ctx.clearRect(0, 0, largeur, hauteur);
