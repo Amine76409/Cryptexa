@@ -1248,6 +1248,18 @@ em.baisse, strong.baisse, p.baisse, span.baisse { color: var(--rouge); }
   font-weight: 600;
 }
 
+#canvas-machine {
+  width: 100%;
+  height: 240px;
+  margin-top: 16px;
+  padding: 10px;
+  background: var(--creux);
+  border: 1px solid var(--bord);
+  border-radius: 16px;
+}
+
+#canvas-machine:not([hidden]) { display: block; }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
