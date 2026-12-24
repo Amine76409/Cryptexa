@@ -1210,6 +1210,8 @@ em.baisse, strong.baisse, p.baisse, span.baisse { color: var(--rouge); }
 
 .lignes .retirer:hover { color: var(--rouge); background: var(--verre-fort); }
 
+#activer-notifications { margin-bottom: 14px; }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;

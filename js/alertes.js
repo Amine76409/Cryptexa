@@ -26,12 +26,46 @@ function garderAlertes() {
 
 function prevenir(texte) {
   afficherMessage("🔔 " + texte, "attention");
+  jouerSon();
+  if ("Notification" in window && Notification.permission === "granted") {
+    new Notification("Cryptexa", { body: texte, icon: "icone.svg" });
+  }
+}
+
+// Deux petites notes, sans fichier audio.
+function jouerSon() {
+  try {
+    const audio = new AudioContext();
+    [660, 880].forEach(function (frequence, i) {
+      const note = audio.createOscillator();
+      const volume = audio.createGain();
+      note.frequency.value = frequence;
+      volume.gain.value = 0.08;
+      note.connect(volume).connect(audio.destination);
+      note.start(audio.currentTime + i * 0.18);
+      note.stop(audio.currentTime + i * 0.18 + 0.15);
+    });
+    setTimeout(function () { audio.close(); }, 1000);
+  } catch (erreur) {
+    // Pas de son sur ce navigateur : le message suffit.
+  }
+}
+
+// Montre le bouton seulement si on n'a pas encore choisi.
+function preparerNotifications() {
+  const bouton = $("activer-notifications");
+  bouton.hidden = !("Notification" in window) || Notification.permission !== "default";
+  bouton.onclick = async function () {
+    await Notification.requestPermission();
+    preparerNotifications();
+  };
 }
 
 ajouterModule({
   demarrer: function () {
     remplirMonnaies("alerte-code");
     garderAlertes();
+    preparerNotifications();
     $("form-alerte").onsubmit = function (evenement) {
       evenement.preventDefault();
       const valeur = parseFloat($("alerte-prix").value);
