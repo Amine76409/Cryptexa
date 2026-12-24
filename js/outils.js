@@ -19,3 +19,25 @@ function creerCSV(lignes) {
   }).join("\r\n");
   return new Blob(["\ufeff" + texte], { type: "text/csv;charset=utf-8" });
 }
+
+// Remplit une liste déroulante avec les 25 monnaies.
+function remplirMonnaies(id) {
+  for (let i = 0; i < MONNAIES.length; i++) {
+    $(id).add(new Option(MONNAIES[i].nom + " (" + MONNAIES[i].code + ")", MONNAIES[i].code));
+  }
+}
+
+// Crée une ligne de liste : un texte et une croix pour l'enlever.
+function creerLigne(texte, nomSuppression, supprimer) {
+  const li = document.createElement("li");
+  const span = document.createElement("span");
+  span.textContent = texte;
+  const bouton = document.createElement("button");
+  bouton.type = "button";
+  bouton.className = "retirer";
+  bouton.textContent = "×";
+  bouton.setAttribute("aria-label", nomSuppression);
+  bouton.onclick = supprimer;
+  li.append(span, bouton);
+  return li;
+}

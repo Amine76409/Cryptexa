@@ -142,6 +142,23 @@
       <p id="suivi-vide">Aucune monnaie suivie pour l'instant.</p>
     </section>
 
+    <section id="alertes">
+      <h2>Alertes de prix</h2>
+      <p class="aide">Le site te prévient quand le prix est atteint. La page doit rester ouverte.</p>
+      <form id="form-alerte" class="formulaire">
+        <label>Monnaie <select id="alerte-code"></select></label>
+        <label>Quand le prix est
+          <select id="alerte-sens">
+            <option value="dessus">au-dessus de</option>
+            <option value="dessous">en dessous de</option>
+          </select>
+        </label>
+        <label>Prix <input type="number" id="alerte-prix" min="0" step="any" required></label>
+        <button type="submit" class="petit-bouton">Créer l'alerte</button>
+      </form>
+      <ul id="liste-alertes" class="lignes"></ul>
+    </section>
+
     <section id="atouts" class="large">
       <h2>Atouts</h2>
       <ul>
@@ -180,6 +197,7 @@
   <script src="js/carte.js"></script>
   <script src="js/meteo.js"></script>
   <script src="js/export.js"></script>
+  <script src="js/alertes.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
