@@ -6,6 +6,9 @@ let demandeGraphique = 0;
 
 let suivies = lireSuivies();
 
+// Les cases du tableau, rangées par code de monnaie.
+const lignesMarche = {};
+
 function $(id) {
   return document.getElementById(id);
 }
@@ -44,21 +47,12 @@ function convertir() {
   }
 }
 
-function afficherMarche() {
-  const recherche = $("recherche").value.toLowerCase();
+// Crée les lignes du tableau une seule fois.
+function construireMarche() {
   const tbody = $("tableau-marche");
-  tbody.innerHTML = "";
 
   for (let i = 0; i < MONNAIES.length; i++) {
     const m = MONNAIES[i];
-
-    if (!m.nom.toLowerCase().includes(recherche) && !m.code.toLowerCase().includes(recherche)) {
-      continue;
-    }
-
-    const taux = trouverTaux(m.code, devise);
-    const info = prix[symbolePour(m.code, devise)];
-
     const ligne = document.createElement("tr");
 
     const celluleNom = document.createElement("td");
@@ -69,22 +63,13 @@ function afficherMarche() {
     ligne.appendChild(celluleNom);
 
     const cellulePrix = document.createElement("td");
-    cellulePrix.textContent = taux ? formaterNombre(taux.taux) + " " + devise : "-";
     ligne.appendChild(cellulePrix);
 
     const celluleVar = document.createElement("td");
-    celluleVar.textContent = info ? info.variation.toFixed(2) + " %" : "-";
-    if (info) {
-      celluleVar.className = info.variation >= 0 ? "hausse" : "baisse";
-    }
     ligne.appendChild(celluleVar);
 
     const celluleSuivre = document.createElement("td");
     const bouton = document.createElement("button");
-    bouton.textContent = suivies.includes(m.code) ? "★" : "☆";
-    if (suivies.includes(m.code)) {
-      bouton.className = "suivie";
-    }
     bouton.onclick = function () {
       basculerSuivi(m.code);
     };
@@ -92,6 +77,40 @@ function afficherMarche() {
     ligne.appendChild(celluleSuivre);
 
     tbody.appendChild(ligne);
+    lignesMarche[m.code] = {
+      ligne: ligne, prix: cellulePrix, variation: celluleVar, bouton: bouton
+    };
+  }
+}
+
+// Change un texte seulement s'il est différent.
+function ecrire(element, texte) {
+  if (element.textContent !== texte) {
+    element.textContent = texte;
+  }
+}
+
+function afficherMarche() {
+  const recherche = $("recherche").value.trim().toLowerCase();
+
+  for (let i = 0; i < MONNAIES.length; i++) {
+    const m = MONNAIES[i];
+    const cases = lignesMarche[m.code];
+    const trouvee = m.nom.toLowerCase().includes(recherche) || m.code.toLowerCase().includes(recherche);
+    cases.ligne.hidden = !trouvee;
+
+    const taux = trouverTaux(m.code, devise);
+    const info = prix[symbolePour(m.code, devise)];
+
+    ecrire(cases.prix, taux ? formaterNombre(taux.taux) + " " + devise : "-");
+    ecrire(cases.variation, info ? info.variation.toFixed(2) + " %" : "-");
+    if (info) {
+      cases.variation.className = info.variation >= 0 ? "hausse" : "baisse";
+    }
+
+    const suivie = suivies.includes(m.code);
+    ecrire(cases.bouton, suivie ? "★" : "☆");
+    cases.bouton.className = suivie ? "suivie" : "";
   }
 }
 
@@ -204,6 +223,7 @@ async function attendreLesPrix() {
 
 async function demarrer() {
   remplirListes();
+  construireMarche();
   marquerActifs();
 
   $("montant").oninput = convertir;
