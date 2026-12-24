@@ -1219,6 +1219,15 @@ em.baisse, strong.baisse, p.baisse, span.baisse { color: var(--rouge); }
 
 .lignes strong { font-family: var(--mono); text-align: right; }
 
+#gain-portefeuille {
+  margin: -8px 0 16px;
+  font: 600 1rem var(--mono);
+}
+
+.lignes li { flex-wrap: wrap; }
+.lignes span { flex: 1 1 180px; }
+.lignes em { font: 600 0.85rem var(--mono); }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
