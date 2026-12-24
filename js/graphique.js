@@ -105,7 +105,7 @@ function dessinerGraphique(canvas, points, survol) {
   const dernierY = ys[ys.length - 1];
   ctx.beginPath();
   ctx.arc(dernierX, dernierY, 4.5, 0, Math.PI * 2);
-  ctx.fillStyle = "#ffffff";
+  ctx.fillStyle = getComputedStyle(canvas).getPropertyValue("--texte");
   ctx.shadowColor = couleurB;
   ctx.shadowBlur = 18;
   ctx.fill();

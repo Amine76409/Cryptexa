@@ -14,11 +14,38 @@
   --rose: #ec4899;
   --vert: #22e39b;
   --rouge: #ff4d6d;
+  --or: #ffd166;
+  --creux: rgba(0, 0, 0, 0.35);
+  --entete: rgba(8, 12, 26, 0.6);
   --degrade: linear-gradient(120deg, var(--cyan), var(--bleu) 45%, var(--violet) 80%, var(--rose));
   --rayon: 22px;
   --ombre: 0 30px 80px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--bord) inset;
   --police: "Space Grotesk", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root[data-theme="clair"] {
+  color-scheme: light;
+  --fond: #eef2fb;
+  --fond-2: #ffffff;
+  --verre: rgba(255, 255, 255, 0.65);
+  --verre-fort: rgba(30, 60, 130, 0.07);
+  --bord: rgba(30, 50, 110, 0.14);
+  --bord-fort: rgba(30, 50, 110, 0.3);
+  --texte: #121a33;
+  --texte-doux: #46527a;
+  --texte-faible: #5d6788;
+  --cyan: #0b7893;
+  --vert: #087a4c;
+  --rouge: #cf1f43;
+  --or: #9a6700;
+  --creux: rgba(255, 255, 255, 0.75);
+  --entete: rgba(255, 255, 255, 0.75);
+  --ombre: 0 20px 50px -25px rgba(30, 50, 110, 0.35), 0 0 0 1px var(--bord) inset;
+}
+
+:root[data-theme="clair"] main > section:not(#accueil) {
+  background: rgba(255, 255, 255, 0.6);
 }
 
 *,
@@ -106,7 +133,7 @@ header {
   display: flex;
   align-items: center;
   gap: 24px;
-  background: rgba(8, 12, 26, 0.6);
+  background: var(--entete);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid var(--bord);
@@ -172,7 +199,7 @@ nav a:hover {
 #choix-devise {
   display: flex;
   padding: 4px;
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--creux);
   border: 1px solid var(--bord);
   border-radius: 999px;
 }
@@ -205,7 +232,7 @@ nav a:hover {
   padding: 6px 14px;
   font: 500 0.78rem var(--mono);
   color: var(--texte-doux);
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--creux);
   border: 1px solid var(--bord);
   border-radius: 999px;
   white-space: nowrap;
@@ -455,7 +482,7 @@ select {
   padding: 14px 16px;
   font: 500 1rem var(--police);
   color: var(--texte);
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--creux);
   border: 1px solid var(--bord);
   border-radius: 14px;
   outline: none;
@@ -578,7 +605,7 @@ input[type="number"]::-webkit-outer-spin-button {
   margin: 0 0 18px 18px;
   font: 700 2rem var(--mono);
   letter-spacing: -0.03em;
-  background: linear-gradient(90deg, #fff, var(--texte-doux));
+  background: linear-gradient(90deg, var(--texte), var(--texte-doux));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -591,7 +618,7 @@ input[type="number"]::-webkit-outer-spin-button {
   padding: 10px;
   background:
     linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 100% 25%,
-    rgba(0, 0, 0, 0.3);
+    var(--creux);
   border: 1px solid var(--bord);
   border-radius: 16px;
   cursor: crosshair;
@@ -609,7 +636,7 @@ input[type="number"]::-webkit-outer-spin-button {
   gap: 6px;
   padding: 5px;
   width: fit-content;
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--creux);
   border: 1px solid var(--bord);
   border-radius: 14px;
 }
@@ -738,16 +765,16 @@ tbody button {
 }
 
 tbody button:hover {
-  color: #ffd166;
-  border-color: #ffd166;
+  color: var(--or);
+  border-color: var(--or);
   transform: scale(1.12) rotate(-8deg);
 }
 
 tbody button.suivie {
-  color: #ffd166;
+  color: var(--or);
   border-color: rgba(255, 209, 102, 0.5);
   background: rgba(255, 209, 102, 0.1);
-  text-shadow: 0 0 12px #ffd166;
+  text-shadow: 0 0 12px var(--or);
 }
 
 #liste-suivi {
@@ -770,7 +797,7 @@ tbody button.suivie {
 
 #liste-suivi li::before {
   content: "★ ";
-  color: #ffd166;
+  color: var(--or);
 }
 
 #liste-suivi li:hover {
