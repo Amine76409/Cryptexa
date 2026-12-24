@@ -1065,6 +1065,13 @@ em.baisse, strong.baisse, p.baisse, span.baisse { color: var(--rouge); }
 
 #canvas-rsi:not([hidden]) { display: block; }
 
+#comparer {
+  width: auto;
+  padding: 7px 34px 7px 12px;
+  font: 600 0.8rem var(--mono);
+  border-radius: 10px;
+}
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;

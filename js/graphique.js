@@ -279,3 +279,56 @@ function dessinerRSI(canvas, points) {
     ctx.fillText("RSI " + Math.round(dernier), taille.largeur - 4, 12);
   }
 }
+
+// Dessine plusieurs courbes sur la même échelle.
+// series : [{ nom, couleur, points: [{ heure, valeur }] }]
+function dessinerCourbes(canvas, series, formater) {
+  const taille = ajusterCanvas(canvas);
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, taille.largeur, taille.hauteur);
+
+  let mini = Infinity, maxi = -Infinity, debut = Infinity, fin = -Infinity;
+  series.forEach(function (s) {
+    s.points.forEach(function (p) {
+      mini = Math.min(mini, p.valeur);
+      maxi = Math.max(maxi, p.valeur);
+      debut = Math.min(debut, p.heure);
+      fin = Math.max(fin, p.heure);
+    });
+  });
+  if (fin <= debut) {
+    return;
+  }
+  if (maxi === mini) {
+    maxi = mini + 1;
+  }
+  function x(heure) {
+    return MARGE + (heure - debut) / (fin - debut) * (taille.largeur - 2 * MARGE);
+  }
+  function y(v) {
+    return taille.hauteur - MARGE_BAS - (v - mini) / (maxi - mini) * (taille.hauteur - 2 * MARGE - MARGE_BAS);
+  }
+
+  ctx.font = "11px 'JetBrains Mono', monospace";
+  let decalage = 4;
+  series.forEach(function (s) {
+    tracer(ctx, s.points.map(function (p) { return x(p.heure); }), s.points.map(function (p) { return y(p.valeur); }));
+    ctx.strokeStyle = s.couleur;
+    ctx.lineWidth = 2.2;
+    ctx.lineJoin = "round";
+    ctx.stroke();
+    // La légende en haut
+    ctx.fillStyle = s.couleur;
+    ctx.fillRect(decalage, 5, 10, 10);
+    ctx.fillText(s.nom, decalage + 15, 14);
+    decalage += ctx.measureText(s.nom).width + 32;
+  });
+
+  const bornes = [{ heure: debut }, { heure: fin }];
+  ctx.fillStyle = couleurCSS(canvas, "--texte-faible");
+  ctx.fillText(formater(maxi), 4, 30);
+  ctx.fillText(formater(mini), 4, taille.hauteur - MARGE_BAS + 14);
+  ctx.fillText(dateCourte(bornes, 0), MARGE, taille.hauteur - 4);
+  ctx.textAlign = "right";
+  ctx.fillText(dateCourte(bornes, 1), taille.largeur - MARGE, taille.hauteur - 4);
+}
