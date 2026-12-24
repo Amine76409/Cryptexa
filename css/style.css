@@ -901,6 +901,13 @@ td.descend { animation: flash-rouge 0.9s ease-out; }
   border-color: var(--bleu);
 }
 
+#actions-conversion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;

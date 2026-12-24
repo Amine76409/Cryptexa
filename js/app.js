@@ -321,6 +321,21 @@ function afficherEtat(ouvert) {
   convertir();
 }
 
+// Copie un texte et le dit sur le bouton pendant 2 secondes.
+async function copier(bouton, texte) {
+  const avant = bouton.dataset.texte || bouton.textContent;
+  bouton.dataset.texte = avant;
+  try {
+    await navigator.clipboard.writeText(texte);
+    bouton.textContent = "Copié !";
+  } catch (erreur) {
+    bouton.textContent = "Copie impossible";
+  }
+  setTimeout(function () {
+    bouton.textContent = avant;
+  }, 2000);
+}
+
 function toutAfficher() {
   convertir();
   afficherMarche();
@@ -356,6 +371,10 @@ async function demarrer() {
     $("depuis").value = $("vers").value;
     $("vers").value = temp;
     convertir();
+  };
+
+  $("copier").onclick = function () {
+    copier($("copier"), $("resultat").textContent);
   };
 
   document.querySelectorAll("#montants-rapides button").forEach(function (b) {
