@@ -831,6 +831,14 @@ footer {
   border-top: 1px solid var(--bord);
 }
 
+#variation-graphique {
+  margin: -12px 0 16px 18px;
+  font: 600 0.85rem var(--mono);
+}
+
+#variation-graphique.hausse { color: var(--vert); }
+#variation-graphique.baisse { color: var(--rouge); }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;

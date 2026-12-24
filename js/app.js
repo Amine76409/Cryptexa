@@ -106,7 +106,7 @@ function afficherMarche() {
     const info = prix[symbolePour(m.code, devise)];
 
     ecrire(cases.prix, taux ? formaterNombre(taux.taux) + " " + devise : "-");
-    ecrire(cases.variation, info ? info.variation.toFixed(2) + " %" : "-");
+    ecrire(cases.variation, info ? formaterVariation(info.variation) : "-");
     if (info) {
       cases.variation.className = info.variation >= 0 ? "hausse" : "baisse";
     }
@@ -160,6 +160,7 @@ async function changerGraphique(code) {
     }
     pointsGraphique = points;
     redessiner();
+    afficherVariationGraphique();
     // Sans paire en euros, l'historique est en USDT : on le dit.
     deviseGraphique = symbole.endsWith("USDT") ? "USDT" : devise;
     sourceGraphique = "Source : " + symbole + " (prix en " + deviseGraphique + ")";
@@ -171,6 +172,20 @@ async function changerGraphique(code) {
     $("info-graphique").textContent = "Historique indisponible pour l'instant. Il sera rechargé au retour du réseau.";
   }
   afficherPrixGraphique();
+}
+
+// La hausse ou la baisse entre le début et la fin de la période.
+function afficherVariationGraphique() {
+  const element = $("variation-graphique");
+  if (pointsGraphique.length < 2) {
+    element.textContent = "";
+    return;
+  }
+  const debut = pointsGraphique[0].prix;
+  const fin = pointsGraphique[pointsGraphique.length - 1].prix;
+  const variation = ((fin - debut) / debut) * 100;
+  element.textContent = formaterVariation(variation) + " sur la période " + periodeGraphique;
+  element.className = variation >= 0 ? "hausse" : "baisse";
 }
 
 function redessiner() {
