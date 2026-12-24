@@ -218,6 +218,18 @@
       <canvas id="canvas-machine" role="img" aria-label="Évolution de la simulation" hidden></canvas>
     </section>
 
+    <section id="jeu" class="large">
+      <h2>Le jeu des 10 secondes</h2>
+      <p class="aide">Le Bitcoin va-t-il monter ou descendre ? Juste pour le fun, il n'y a pas d'argent.</p>
+      <p id="prix-jeu">-</p>
+      <div id="boutons-jeu">
+        <button type="button" id="jeu-monte">▲ Ça monte</button>
+        <button type="button" id="jeu-descend">▼ Ça descend</button>
+      </div>
+      <p id="message-jeu" role="status">Fais ton choix !</p>
+      <p class="petit">Série : <strong id="serie-jeu">0</strong> · Record : <strong id="record-jeu">0</strong></p>
+    </section>
+
     <section id="atouts" class="large">
       <h2>Atouts</h2>
       <ul>
@@ -264,6 +276,7 @@
   <script src="js/machine.js"></script>
   <script src="js/carnet.js"></script>
   <script src="js/transactions.js"></script>
+  <script src="js/jeu.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

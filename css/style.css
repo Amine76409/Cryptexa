@@ -1313,6 +1313,29 @@ h3 {
   border-radius: 6px;
 }
 
+#prix-jeu { font: 700 2rem var(--mono); }
+
+#boutons-jeu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+#boutons-jeu button {
+  padding: 18px;
+  font: 700 1rem var(--police);
+  color: #fff;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+#boutons-jeu button:disabled { opacity: 0.5; cursor: wait; }
+#jeu-monte { background: #0e7a50; }
+#jeu-descend { background: #b8203f; }
+#message-jeu { min-height: 1.6em; font-weight: 600; }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
