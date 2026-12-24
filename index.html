@@ -189,6 +189,12 @@
         <label>Montant <input type="number" id="machine-montant" min="1" step="any" value="100" required></label>
         <label>Monnaie <select id="machine-code"></select></label>
         <label>Date <input type="date" id="machine-date" min="2017-08-17" required></label>
+        <label>Achat
+          <select id="machine-mode">
+            <option value="unique">une seule fois</option>
+            <option value="mensuel">tous les mois</option>
+          </select>
+        </label>
         <button type="submit" class="petit-bouton">Remonter le temps</button>
       </form>
       <p id="resultat-machine" role="status"></p>
