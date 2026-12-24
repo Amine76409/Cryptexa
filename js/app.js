@@ -408,6 +408,19 @@ function changerDevise(nouvelle) {
   changerGraphique(monnaieGraphique);
 }
 
+// Passe du thème sombre au thème clair. Le bouton dit ce qu'on aura en cliquant.
+function appliquerTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $("theme").textContent = theme === "clair" ? "Sombre" : "Clair";
+}
+
+function changerTheme() {
+  const nouveau = document.documentElement.dataset.theme === "clair" ? "sombre" : "clair";
+  appliquerTheme(nouveau);
+  garderReglage("theme", nouveau);
+  redessiner();
+}
+
 function marquerActifs() {
   document.querySelectorAll("#choix-devise button").forEach(function (b) {
     b.classList.toggle("actif", b.dataset.devise === devise);
@@ -466,6 +479,8 @@ async function attendreLesPrix() {
 }
 
 async function demarrer() {
+  appliquerTheme(lireReglage("theme", "sombre"));
+  $("theme").onclick = changerTheme;
   remplirListes();
   construireMarche();
   marquerActifs();
