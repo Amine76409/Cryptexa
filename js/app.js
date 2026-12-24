@@ -350,6 +350,7 @@ async function changerGraphique(code) {
     pointsGraphique = points;
     redessiner();
     afficherVariationGraphique();
+    afficherChiffres();
     // Sans paire en euros, l'historique est en USDT : on le dit.
     deviseGraphique = symbole.endsWith("USDT") ? "USDT" : devise;
     sourceGraphique = "Source : " + symbole + " (prix en " + deviseGraphique + ")";
