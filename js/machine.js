@@ -1,5 +1,19 @@
 // "Si j'avais acheté pour 100 € de Bitcoin en 2020..."
 let demandeMachine = 0;
+let etapesMachine = [];
+
+// La courbe : l'argent investi et sa valeur, mois par mois.
+function dessinerMachine() {
+  const canvas = $("canvas-machine");
+  canvas.hidden = etapesMachine.length < 2;
+  if (canvas.hidden) {
+    return;
+  }
+  dessinerCourbes(canvas, [
+    { nom: "Investi", couleur: "#8590b3", points: etapesMachine.map(function (e) { return { heure: e.heure, valeur: e.investi }; }) },
+    { nom: "Valeur", couleur: "#22c58b", points: etapesMachine.map(function (e) { return { heure: e.heure, valeur: e.valeur }; }) }
+  ], formaterNombre);
+}
 
 async function lancerMachine(evenement) {
   evenement.preventDefault();
@@ -16,6 +30,8 @@ async function lancerMachine(evenement) {
     return;
   }
   resultat.className = "";
+  etapesMachine = [];
+  dessinerMachine();
   resultat.textContent = "Voyage dans le temps...";
 
   try {
@@ -32,6 +48,8 @@ async function lancerMachine(evenement) {
     const s = mensuel
       ? simulerMensuel(montant, points, prixActuel)
       : simulerAchat(montant, points[0].ouverture, prixActuel);
+    etapesMachine = s.etapes || [];
+    dessinerMachine();
     const jour = new Date(points[0].heure).toLocaleDateString("fr-FR", { dateStyle: "long" });
     resultat.className = s.gain >= 0 ? "hausse" : "baisse";
     const depart = mensuel
@@ -59,5 +77,6 @@ ajouterModule({
     $("machine-date").max = hier;
     $("machine-date").value = "2021-01-01";
     $("form-machine").onsubmit = lancerMachine;
+    window.addEventListener("resize", dessinerMachine);
   }
 });
