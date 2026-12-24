@@ -858,6 +858,17 @@ th[aria-sort] button {
 th[aria-sort="ascending"] button::after { content: " ↑"; }
 th[aria-sort="descending"] button::after { content: " ↓"; }
 
+td.monte { animation: flash-vert 0.9s ease-out; }
+td.descend { animation: flash-rouge 0.9s ease-out; }
+
+@keyframes flash-vert {
+  from { background: rgba(34, 227, 155, 0.3); }
+}
+
+@keyframes flash-rouge {
+  from { background: rgba(255, 77, 109, 0.3); }
+}
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
