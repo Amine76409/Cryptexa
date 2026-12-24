@@ -384,6 +384,10 @@ function redessinerAvec(survol) {
     moyennes: optionsGraphique.moyennes,
     survol: survol
   });
+  $("canvas-rsi").hidden = !optionsGraphique.rsi;
+  if (optionsGraphique.rsi && pointsGraphique.length > 1) {
+    dessinerRSI($("canvas-rsi"), pointsGraphique);
+  }
 }
 
 function redessiner() {

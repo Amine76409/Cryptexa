@@ -14,3 +14,35 @@ function moyenneMobile(valeurs, n) {
   }
   return resultat;
 }
+
+// Le RSI, entre 0 et 100. Il compare la force des hausses et des baisses.
+// Au-dessus de 70, le prix a beaucoup monté. En dessous de 30, beaucoup baissé.
+function calculerRSI(valeurs, n) {
+  const resultat = [];
+  let hausse = 0;
+  let baisse = 0;
+  for (let i = 0; i < valeurs.length; i++) {
+    if (i === 0) {
+      resultat.push(null);
+      continue;
+    }
+    const ecart = valeurs[i] - valeurs[i - 1];
+    const gain = Math.max(ecart, 0);
+    const perte = Math.max(-ecart, 0);
+    if (i <= n) {
+      hausse += gain / n;
+      baisse += perte / n;
+    } else {
+      hausse = (hausse * (n - 1) + gain) / n;
+      baisse = (baisse * (n - 1) + perte) / n;
+    }
+    if (i < n) {
+      resultat.push(null);
+    } else if (hausse + baisse === 0) {
+      resultat.push(50); // le prix n'a pas bougé
+    } else {
+      resultat.push(100 * hausse / (hausse + baisse));
+    }
+  }
+  return resultat;
+}
