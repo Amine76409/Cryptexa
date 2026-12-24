@@ -358,6 +358,13 @@ async function demarrer() {
     convertir();
   };
 
+  document.querySelectorAll("#montants-rapides button").forEach(function (b) {
+    b.onclick = function () {
+      $("montant").value = b.dataset.montant;
+      convertir();
+    };
+  });
+
   document.querySelectorAll("#choix-devise button").forEach(function (b) {
     b.onclick = function () {
       changerDevise(b.dataset.devise);

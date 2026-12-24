@@ -511,17 +511,17 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 #montant {
-  margin-bottom: 14px;
+  margin-bottom: 4px;
   padding: 18px 20px;
   font: 600 1.8rem var(--mono);
   letter-spacing: -0.02em;
 }
 
-#form-conversion label[for="depuis"] { grid-column: 1; grid-row: 3; }
-#depuis { grid-column: 1; grid-row: 4; }
-#inverser { grid-column: 2; grid-row: 4; }
-#form-conversion label[for="vers"] { grid-column: 3; grid-row: 3; }
-#vers { grid-column: 3; grid-row: 4; }
+#form-conversion label[for="depuis"] { grid-column: 1; grid-row: 4; }
+#depuis { grid-column: 1; grid-row: 5; }
+#inverser { grid-column: 2; grid-row: 5; }
+#form-conversion label[for="vers"] { grid-column: 3; grid-row: 4; }
+#vers { grid-column: 3; grid-row: 5; }
 
 #inverser {
   width: 50px;
@@ -873,6 +873,32 @@ td.descend { animation: flash-rouge 0.9s ease-out; }
   margin-top: 12px;
   font: 500 0.85rem var(--mono);
   color: var(--texte-doux);
+}
+
+#montants-rapides {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+#montants-rapides button,
+.petit-bouton {
+  padding: 7px 14px;
+  font: 600 0.8rem var(--mono);
+  color: var(--texte-doux);
+  background: var(--verre-fort);
+  border: 1px solid var(--bord);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: color 0.25s, border-color 0.25s;
+}
+
+#montants-rapides button:hover,
+.petit-bouton:hover {
+  color: var(--texte);
+  border-color: var(--bleu);
 }
 
 @media (max-width: 900px) {
