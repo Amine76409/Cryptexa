@@ -19,7 +19,8 @@ async function lancerMachine(evenement) {
   resultat.textContent = "Voyage dans le temps...";
 
   try {
-    const points = await chargerDepuis(symbole, "1d", date, 1);
+    const mensuel = $("machine-mode").value === "mensuel";
+    const points = await chargerDepuis(symbole, mensuel ? "1M" : "1d", date, mensuel ? 1000 : 1);
     if (maDemande !== demandeMachine) {
       return;
     }
@@ -27,13 +28,20 @@ async function lancerMachine(evenement) {
       resultat.textContent = "Pas de prix à cette date.";
       return;
     }
-    const s = simulerAchat(montant, points[0].ouverture, prix[symbole].prix);
+    const prixActuel = prix[symbole].prix;
+    const s = mensuel
+      ? simulerMensuel(montant, points, prixActuel)
+      : simulerAchat(montant, points[0].ouverture, prixActuel);
     const jour = new Date(points[0].heure).toLocaleDateString("fr-FR", { dateStyle: "long" });
     resultat.className = s.gain >= 0 ? "hausse" : "baisse";
-    resultat.textContent = formaterNombre(montant) + " " + devise + " de " + nomMonnaie(code) + " le " + jour +
+    const depart = mensuel
+      ? formaterNombre(montant) + " " + devise + " de " + nomMonnaie(code) + " par mois depuis le " + jour +
+        " (" + formaterNombre(s.investi) + " " + devise + " en tout)"
+      : formaterNombre(montant) + " " + devise + " de " + nomMonnaie(code) + " le " + jour;
+    resultat.textContent = depart +
       " vaudraient " + formaterNombre(s.valeur) + " " + devise + " aujourd'hui (" + formaterVariation(s.pourcent) + ").";
     // La monnaie n'existait pas encore sur Binance à la date demandée.
-    if (points[0].heure - date > 2 * 24 * 3600 * 1000) {
+    if (points[0].heure - date > (mensuel ? 32 : 2) * 24 * 3600 * 1000) {
       resultat.textContent += " C'est la première date connue pour cette monnaie.";
     }
     if (devise === "EUR" && !symbole.endsWith("EUR")) {
