@@ -110,10 +110,14 @@ function construireMarche() {
     const ligne = document.createElement("tr");
 
     const celluleNom = document.createElement("td");
-    celluleNom.textContent = m.nom + " (" + m.code + ")";
-    celluleNom.onclick = function () {
+    const boutonNom = document.createElement("button");
+    boutonNom.className = "nom";
+    boutonNom.textContent = m.nom + " (" + m.code + ")";
+    boutonNom.title = "Voir le graphique";
+    boutonNom.onclick = function () {
       changerGraphique(m.code);
     };
+    celluleNom.appendChild(boutonNom);
     ligne.appendChild(celluleNom);
 
     const cellulePrix = document.createElement("td");
@@ -233,6 +237,7 @@ function afficherMarche() {
     const suivie = suivies.includes(m.code);
     ecrire(cases.bouton, suivie ? "★" : "☆");
     cases.bouton.className = suivie ? "suivie" : "";
+    cases.bouton.setAttribute("aria-label", (suivie ? "Ne plus suivre " : "Suivre ") + m.nom);
   }
   $("marche-vide").hidden = nombre > 0;
 }
@@ -424,9 +429,11 @@ function changerTheme() {
 function marquerActifs() {
   document.querySelectorAll("#choix-devise button").forEach(function (b) {
     b.classList.toggle("actif", b.dataset.devise === devise);
+    b.setAttribute("aria-pressed", b.dataset.devise === devise);
   });
   document.querySelectorAll("#periodes button").forEach(function (b) {
     b.classList.toggle("actif", b.dataset.periode === periodeGraphique);
+    b.setAttribute("aria-pressed", b.dataset.periode === periodeGraphique);
   });
 }
 

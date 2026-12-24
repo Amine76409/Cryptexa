@@ -125,7 +125,7 @@ function dessinerGraphique(canvas, points, survol) {
     ctx.fill();
   }
 
-  ctx.fillStyle = "#5d6788";
+  ctx.fillStyle = getComputedStyle(canvas).getPropertyValue("--texte-faible");
   ctx.font = "11px 'JetBrains Mono', monospace";
   ctx.fillText(formaterNombre(maxi), 4, 14);
   ctx.fillText(formaterNombre(mini), 4, hauteur - MARGE_BAS + 14);

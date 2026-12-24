@@ -7,7 +7,7 @@
   --bord-fort: rgba(255, 255, 255, 0.18);
   --texte: #eef2ff;
   --texte-doux: #9aa4c7;
-  --texte-faible: #5d6788;
+  --texte-faible: #8590b3;
   --bleu: #3d7bff;
   --cyan: #22d3ee;
   --violet: #a855f7;
@@ -752,7 +752,7 @@ td.baisse::before {
   font-size: 0.7em;
 }
 
-tbody button {
+tbody button:not(.nom) {
   width: 36px;
   height: 36px;
   font-size: 1.1rem;
@@ -764,7 +764,7 @@ tbody button {
   transition: all 0.25s;
 }
 
-tbody button:hover {
+tbody button:not(.nom):hover {
   color: var(--or);
   border-color: var(--or);
   transform: scale(1.12) rotate(-8deg);
@@ -997,6 +997,21 @@ td.descend { animation: flash-rouge 0.9s ease-out; }
 
 #resume-marche .hausse { color: var(--vert); }
 #resume-marche .baisse { color: var(--rouge); }
+
+tbody .nom {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
 
 @media (max-width: 900px) {
   header {

@@ -24,7 +24,7 @@
       <button data-devise="USD">USD</button>
     </div>
     <button type="button" id="theme" class="petit-bouton">Clair</button>
-    <p id="etat-connexion">Connexion...</p>
+    <p id="etat-connexion" role="status">Connexion...</p>
   </header>
 
   <main>
@@ -55,7 +55,7 @@
         <label for="depuis">De</label>
         <select id="depuis"></select>
 
-        <button type="button" id="inverser" title="Inverser (touche i)">⇄</button>
+        <button type="button" id="inverser" aria-label="Inverser les deux monnaies" title="Inverser (touche i)">⇄</button>
 
         <label for="vers">Vers</label>
         <select id="vers"></select>
@@ -75,7 +75,7 @@
       <h2 id="titre-graphique">Bitcoin</h2>
       <p id="prix-graphique">-</p>
       <p id="variation-graphique"></p>
-      <canvas id="canvas-graphique" width="600" height="250"></canvas>
+      <canvas id="canvas-graphique" role="img" aria-label="Graphique du prix" width="600" height="250"></canvas>
       <p id="info-graphique">En attente d'un premier prix</p>
       <div id="periodes">
         <button data-periode="1J">1J</button>
@@ -94,7 +94,7 @@
         <p>Meilleure hausse <strong id="meilleure" class="hausse">-</strong></p>
         <p>Plus forte baisse <strong id="pire" class="baisse">-</strong></p>
       </div>
-      <input type="search" id="recherche" placeholder="Chercher une monnaie (touche /)">
+      <input type="search" id="recherche" aria-label="Chercher une monnaie" placeholder="Chercher une monnaie (touche /)">
       <table>
         <thead>
           <tr>
