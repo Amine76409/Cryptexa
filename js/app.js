@@ -274,9 +274,11 @@ function afficherResume() {
 
 function basculerSuivi(code) {
   if (suivies.includes(code)) {
+    afficherMessage(nomMonnaie(code) + " n'est plus suivi.");
     suivies = suivies.filter(function (c) { return c !== code; });
   } else {
     suivies.push(code);
+    afficherMessage(nomMonnaie(code) + " est maintenant suivi.", "bien");
   }
   garderReglage("suivies", suivies);
   afficherMarche();
