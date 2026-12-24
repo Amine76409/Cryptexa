@@ -20,12 +20,25 @@ function ajusterCanvas(canvas) {
   return { largeur: largeur, hauteur: hauteur };
 }
 
-function dessinerGraphique(canvas, points) {
+const MARGE = 20;
+
+// Trouve le point le plus proche de la souris.
+function pointSousSouris(canvas, points, x) {
+  const style = getComputedStyle(canvas);
+  const bord = parseFloat(style.paddingLeft);
+  const largeur = canvas.clientWidth - bord * 2;
+  const part = (x - bord - MARGE) / (largeur - 2 * MARGE);
+  const i = Math.round(part * (points.length - 1));
+  return Math.max(0, Math.min(points.length - 1, i));
+}
+
+// "survol" est le numéro du point à montrer (ou null).
+function dessinerGraphique(canvas, points, survol) {
   const taille = ajusterCanvas(canvas);
   const ctx = canvas.getContext("2d");
   const largeur = taille.largeur;
   const hauteur = taille.hauteur;
-  const marge = 20;
+  const marge = MARGE;
 
   ctx.clearRect(0, 0, largeur, hauteur);
 
@@ -96,6 +109,20 @@ function dessinerGraphique(canvas, points) {
   ctx.shadowBlur = 18;
   ctx.fill();
   ctx.shadowBlur = 0;
+
+  if (survol !== null && survol !== undefined) {
+    ctx.beginPath();
+    ctx.moveTo(xs[survol], 0);
+    ctx.lineTo(xs[survol], hauteur);
+    ctx.strokeStyle = "rgba(140, 155, 200, 0.5)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(xs[survol], ys[survol], 5, 0, Math.PI * 2);
+    ctx.fillStyle = couleurB;
+    ctx.fill();
+  }
 
   ctx.fillStyle = "#5d6788";
   ctx.font = "11px 'JetBrains Mono', monospace";

@@ -4,6 +4,8 @@ let monnaieGraphique = "BTC";
 let periodeGraphique = "1J";
 let demandeGraphique = 0;
 let pointsGraphique = [];
+let deviseGraphique = "EUR";
+let sourceGraphique = "En attente d'un premier prix";
 
 let suivies = lireSuivies();
 
@@ -158,7 +160,10 @@ async function changerGraphique(code) {
     }
     pointsGraphique = points;
     redessiner();
-    $("info-graphique").textContent = "Source : " + symbole;
+    // Sans paire en euros, l'historique est en USDT : on le dit.
+    deviseGraphique = symbole.endsWith("USDT") ? "USDT" : devise;
+    sourceGraphique = "Source : " + symbole + " (prix en " + deviseGraphique + ")";
+    $("info-graphique").textContent = sourceGraphique;
   } catch (erreur) {
     if (maDemande !== demandeGraphique) {
       return;
@@ -169,7 +174,25 @@ async function changerGraphique(code) {
 }
 
 function redessiner() {
-  dessinerGraphique($("canvas-graphique"), pointsGraphique);
+  dessinerGraphique($("canvas-graphique"), pointsGraphique, null);
+}
+
+// Montre le prix et la date du point sous la souris.
+function survolerGraphique(evenement) {
+  if (pointsGraphique.length < 2) {
+    return;
+  }
+  const canvas = $("canvas-graphique");
+  const i = pointSousSouris(canvas, pointsGraphique, evenement.offsetX);
+  const point = pointsGraphique[i];
+  dessinerGraphique(canvas, pointsGraphique, i);
+  $("info-graphique").textContent = formaterDate(point.heure) + " : " +
+    formaterNombre(point.prix) + " " + deviseGraphique;
+}
+
+function quitterGraphique() {
+  redessiner();
+  $("info-graphique").textContent = sourceGraphique;
 }
 
 function afficherPrixGraphique() {
@@ -258,6 +281,8 @@ async function demarrer() {
   });
 
   window.addEventListener("resize", redessiner);
+  $("canvas-graphique").onpointermove = survolerGraphique;
+  $("canvas-graphique").onpointerleave = quitterGraphique;
 
   await attendreLesPrix();
   toutAfficher();
