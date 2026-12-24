@@ -178,6 +178,20 @@ function toutAfficher() {
   afficherPrixGraphique();
 }
 
+// Demande les prix, et recommence toutes les 5 secondes si ça ne marche pas.
+async function attendreLesPrix() {
+  while (true) {
+    try {
+      await chargerPrix();
+      return;
+    } catch (erreur) {
+      $("etat-connexion").textContent = "Binance injoignable, nouvel essai...";
+      $("etat-connexion").className = "coupe";
+      await new Promise(function (suite) { setTimeout(suite, 5000); });
+    }
+  }
+}
+
 async function demarrer() {
   remplirListes();
   marquerActifs();
@@ -207,13 +221,7 @@ async function demarrer() {
     };
   });
 
-  try {
-    await chargerPrix();
-  } catch (erreur) {
-    $("etat-connexion").textContent = "Impossible de joindre Binance";
-    $("etat-connexion").className = "coupe";
-    return;
-  }
+  await attendreLesPrix();
   toutAfficher();
   changerGraphique(monnaieGraphique);
 
