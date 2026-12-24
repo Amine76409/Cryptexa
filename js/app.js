@@ -478,6 +478,21 @@ async function attendreLesPrix() {
   }
 }
 
+// Raccourcis : "/" pour chercher, "i" pour inverser.
+function raccourcis(evenement) {
+  const balise = evenement.target.tagName;
+  if (balise === "INPUT" || balise === "SELECT" || evenement.ctrlKey || evenement.metaKey || evenement.altKey) {
+    return;
+  }
+  if (evenement.key === "/") {
+    evenement.preventDefault();
+    $("recherche").focus();
+  }
+  if (evenement.key === "i") {
+    $("inverser").click();
+  }
+}
+
 async function demarrer() {
   appliquerTheme(lireReglage("theme", "sombre"));
   $("theme").onclick = changerTheme;
@@ -534,6 +549,7 @@ async function demarrer() {
   });
 
   window.addEventListener("resize", redessiner);
+  document.addEventListener("keydown", raccourcis);
   $("canvas-graphique").onpointermove = survolerGraphique;
   $("canvas-graphique").onpointerleave = quitterGraphique;
 
