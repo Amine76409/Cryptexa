@@ -7,6 +7,7 @@ let symbolesExistants = [];
 
 let flux = null;
 let fluxOuvert = false;
+let attenteFlux = 1000;
 
 let quandPrixChange = function () {};
 let quandEtatChange = function () {};
@@ -58,6 +59,7 @@ function ouvrirFlux(symboles) {
 
   flux.onopen = function () {
     fluxOuvert = true;
+    attenteFlux = 1000;
     quandEtatChange(true);
   };
 
@@ -71,9 +73,11 @@ function ouvrirFlux(symboles) {
   flux.onclose = function () {
     fluxOuvert = false;
     quandEtatChange(false);
+    // On attend 1 s, puis 2, 4, 8... et 30 s au maximum.
     setTimeout(function () {
       ouvrirFlux(symboles);
-    }, 5000);
+    }, attenteFlux);
+    attenteFlux = Math.min(attenteFlux * 2, 30000);
   };
 
   flux.onerror = function () {
