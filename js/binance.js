@@ -11,9 +11,17 @@ let fluxOuvert = false;
 let quandPrixChange = function () {};
 let quandEtatChange = function () {};
 
+// Appelle l'API et vérifie que la réponse est bonne.
+async function lireAPI(chemin) {
+  const reponse = await fetch(API_BINANCE + chemin);
+  if (!reponse.ok) {
+    throw new Error("Binance a répondu " + reponse.status);
+  }
+  return reponse.json();
+}
+
 async function chargerPrix() {
-  const reponse = await fetch(API_BINANCE + "/ticker/24hr?type=MINI");
-  const donnees = await reponse.json();
+  const donnees = await lireAPI("/ticker/24hr?type=MINI");
 
   symbolesExistants = [];
   for (let i = 0; i < donnees.length; i++) {
@@ -74,10 +82,8 @@ function ouvrirFlux(symboles) {
 }
 
 async function chargerHistorique(symbole, intervalle, limite) {
-  const url = API_BINANCE + "/klines?symbol=" + symbole +
-    "&interval=" + intervalle + "&limit=" + limite;
-  const reponse = await fetch(url);
-  const donnees = await reponse.json();
+  const donnees = await lireAPI("/klines?symbol=" + symbole +
+    "&interval=" + intervalle + "&limit=" + limite);
 
   return donnees.map(function (b) {
     return { heure: b[0], prix: parseFloat(b[4]) };
