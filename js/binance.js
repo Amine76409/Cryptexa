@@ -85,11 +85,23 @@ function ouvrirFlux(symboles) {
   };
 }
 
+// Les historiques déjà demandés, gardés une minute.
+const historiques = {};
+const DUREE_HISTORIQUE = 60 * 1000;
+
 async function chargerHistorique(symbole, intervalle, limite) {
+  const cle = symbole + intervalle;
+  const garde = historiques[cle];
+  if (garde && Date.now() - garde.heure < DUREE_HISTORIQUE) {
+    return garde.points;
+  }
+
   const donnees = await lireAPI("/klines?symbol=" + symbole +
     "&interval=" + intervalle + "&limit=" + limite);
 
-  return donnees.map(function (b) {
+  const points = donnees.map(function (b) {
     return { heure: b[0], prix: parseFloat(b[4]) };
   });
+  historiques[cle] = { heure: Date.now(), points: points };
+  return points;
 }
