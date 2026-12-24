@@ -1,9 +1,9 @@
-let devise = localStorage.getItem("devise") || "EUR";
+let devise = lireDevise();
 
 let monnaieGraphique = "BTC";
 let periodeGraphique = "1J";
 
-let suivies = JSON.parse(localStorage.getItem("suivies") || "[]");
+let suivies = lireSuivies();
 
 function $(id) {
   return document.getElementById(id);
@@ -100,7 +100,7 @@ function basculerSuivi(code) {
   } else {
     suivies.push(code);
   }
-  localStorage.setItem("suivies", JSON.stringify(suivies));
+  garderReglage("suivies", suivies);
   afficherMarche();
   afficherSuivi();
 }
@@ -144,7 +144,7 @@ function afficherPrixGraphique() {
 
 function changerDevise(nouvelle) {
   devise = nouvelle;
-  localStorage.setItem("devise", devise);
+  garderReglage("devise", devise);
   $("vers").value = devise;
   marquerActifs();
   toutAfficher();
