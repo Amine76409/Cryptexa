@@ -2,6 +2,7 @@ let devise = lireDevise();
 
 let monnaieGraphique = "BTC";
 let periodeGraphique = "1J";
+let demandeGraphique = 0;
 
 let suivies = lireSuivies();
 
@@ -121,6 +122,9 @@ function afficherSuivi() {
 
 async function changerGraphique(code) {
   monnaieGraphique = code;
+  // Chaque demande a un numéro : si on clique vite, seule la dernière compte.
+  demandeGraphique++;
+  const maDemande = demandeGraphique;
   $("titre-graphique").textContent = nomMonnaie(code) + " " + code + " / " + devise;
   $("info-graphique").textContent = "Chargement...";
 
@@ -129,9 +133,15 @@ async function changerGraphique(code) {
 
   try {
     const points = await chargerHistorique(symbole, periode.intervalle, periode.limite);
+    if (maDemande !== demandeGraphique) {
+      return;
+    }
     dessinerGraphique($("canvas-graphique"), points);
     $("info-graphique").textContent = "Source : " + symbole;
   } catch (erreur) {
+    if (maDemande !== demandeGraphique) {
+      return;
+    }
     $("info-graphique").textContent = "Historique indisponible pour l'instant. Il sera rechargé au retour du réseau.";
   }
   afficherPrixGraphique();
