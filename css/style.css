@@ -1241,6 +1241,8 @@ em.baisse, strong.baisse, p.baisse, span.baisse { color: var(--rouge); }
 #repartition ul { list-style: none; font: 500 0.85rem var(--mono); }
 #repartition i { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 3px; }
 
+#actions-portefeuille { display: flex; gap: 8px; margin-bottom: 16px; }
+
 @media (max-width: 900px) {
   header {
     flex-wrap: wrap;
